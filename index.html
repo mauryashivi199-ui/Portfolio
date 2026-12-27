@@ -134,30 +134,36 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 /* NAVBAR */
 .site-header {
   position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 20px var(--pad); pointer-events: none; transition: background 0.35s ease;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px var(--pad); pointer-events: none; transition: background 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease;
+  border-bottom: 1px solid transparent;
 }
-.site-header.scrolled { background: linear-gradient(180deg, rgba(6,8,20,0.88) 0%, rgba(6,8,20,0) 100%); }
+.site-header.scrolled {
+  background: rgba(6,8,20,0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: rgba(255,255,255,0.08);
+}
 .site-header > * { pointer-events: auto; }
-.brand { display: flex; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; white-space: nowrap; flex-shrink: 0; }
 .brand-mark {
   font-family: var(--serif); font-size: 26px; font-weight: 500; line-height: 1; color: var(--ink);
   padding: 4px 9px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2);
 }
-.brand-name { font-size: 14px; color: var(--ink); opacity: 0.92; }
-.chapters { display: flex; align-items: center; gap: 20px; }
-.chap-link { font-size: 14px; color: var(--nav-dim); transition: color 0.25s ease; padding: 4px 0; }
+.brand-name { font-size: 14px; color: var(--ink); opacity: 0.92; white-space: nowrap; }
+.chapters { display: flex; align-items: center; gap: 18px; white-space: nowrap; }
+.chap-link { font-size: 14px; color: var(--nav-dim); transition: color 0.25s ease; padding: 4px 0; white-space: nowrap; }
 .chap-link:hover, .chap-link[aria-current="true"] { color: var(--ink); }
 .chap-btn { color: var(--sky); }
 .chap-btn:hover { color: var(--mint); }
-.tools { display: flex; align-items: center; gap: 18px; }
-.tool-btn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--soft); }
+.tools { display: flex; align-items: center; gap: 16px; white-space: nowrap; flex-shrink: 0; }
+.tool-btn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--soft); white-space: nowrap; }
 .tool-btn:hover, .tool-btn[aria-pressed="true"] { color: var(--ink); }
 .sound-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--soft); transition: background 0.3s ease, box-shadow 0.3s ease; }
 .tool-btn[aria-pressed="true"] .sound-dot { background: var(--mint); box-shadow: 0 0 10px var(--mint); }
-.tool-link { font-size: 14px; color: var(--ink); border-bottom: 1px solid rgba(255,255,255,0.35); padding-bottom: 1px; }
+.tool-link { font-size: 14px; color: var(--ink); border-bottom: 1px solid rgba(255,255,255,0.35); padding-bottom: 1px; white-space: nowrap; }
 .tool-link:hover { color: var(--mint); border-color: var(--mint); }
-.burger { display: none; font-size: 14px; color: var(--ink); padding: 6px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25); }
+.burger { display: none; font-size: 14px; color: var(--ink); padding: 6px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25); white-space: nowrap; }
 
 /* MOBILE MENU */
 .mobile-menu {
@@ -454,9 +460,47 @@ main { position: relative; z-index: 2; }
 .reveal.in { opacity: 1; transform: translateY(0); }
 .delay-1 { transition-delay: 0.12s; }
 
+/* FITXGUIDE LIVE DASHBOARD MOCKUP */
+.fitx-ui {
+  width: 100%; height: 100%; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;
+  background: radial-gradient(circle at 85% 15%, rgba(167,139,255,0.24), transparent 52%),
+              radial-gradient(circle at 12% 90%, rgba(127,233,210,0.16), transparent 48%),
+              #090d22;
+}
+.fitx-bar {
+  display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--soft);
+  padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.fitx-brand { display: flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 600; letter-spacing: 0.08em; }
+.fitx-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+.fitx-pill { padding: 3px 9px; border-radius: 999px; background: rgba(167,139,255,0.18); color: #c4b5fd; font-size: 10px; }
+.fitx-body { flex: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; min-height: 0; }
+.fitx-panel {
+  border-radius: 12px; padding: 14px; background: rgba(18,26,56,0.72);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.09); display: flex; flex-direction: column; justify-content: space-between;
+}
+.fitx-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.fitx-stat { background: rgba(6,8,20,0.52); border-radius: 8px; padding: 8px; }
+.fitx-stat small { display: block; font-size: 9px; color: var(--soft); text-transform: uppercase; letter-spacing: 0.06em; }
+.fitx-stat b { font-size: 14px; color: var(--ink); font-family: var(--mono); }
+.fitx-bars { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; height: 68px; padding-top: 6px; }
+.fitx-bars span { flex: 1; border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, #a78bfa, rgba(127,233,210,0.35)); }
+.fitx-days { display: flex; justify-content: space-between; font-size: 9px; color: var(--soft); margin-top: 4px; }
+.fitx-ring-wrap { display: flex; align-items: center; gap: 12px; margin: 4px 0; }
+.fitx-ring { width: 64px; height: 64px; flex-shrink: 0; }
+.fitx-list { display: flex; flex-direction: column; gap: 7px; }
+.fitx-item {
+  display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--body);
+  padding: 6px 9px; border-radius: 8px; background: rgba(6,8,20,0.52);
+}
+.fitx-item em { font-style: normal; color: var(--mint); font-family: var(--mono); font-size: 10px; }
+
 /* RESPONSIVE */
+@media (max-width: 1120px) {
+  .chapters, .brand-name, .resume-top { display: none; }
+  .burger { display: inline-flex; }
+}
 @media (max-width: 1024px) {
-  .chapters { gap: 14px; }
   .hero-inner, .about-layout, .work-stop, .work-stop:nth-child(even), .contact-layout { grid-template-columns: 1fr; }
   .work-stop:nth-child(even) .work-copy, .work-stop:nth-child(even) .work-media { order: initial; }
   .skills-cols { grid-template-columns: repeat(2, 1fr); }
@@ -725,10 +769,52 @@ main { position: relative; z-index: 2; }
             </div>
           </div>
           <div class="work-media">
-            <div class="work-frame work-typographic">
-              <span class="mono frame-kicker">FITXGUIDE / LIVE</span>
-              <div class="frame-big serif">Fitness<br><em>Guidance</em></div>
-              <div class="frame-chips mono"><span>REST API</span><span>Workouts</span><span>Vercel</span></div>
+            <div class="work-frame">
+              <div class="fitx-ui" aria-label="FITXGUIDE workout and goal tracking dashboard preview">
+                <div class="fitx-bar mono">
+                  <span class="fitx-brand"><span class="fitx-dot"></span>FITXGUIDE</span>
+                  <span class="fitx-pill">REST API &middot; LIVE</span>
+                </div>
+                <div class="fitx-body">
+                  <div class="fitx-panel">
+                    <div class="fitx-stats">
+                      <div class="fitx-stat"><small>Streak</small><b>14d</b></div>
+                      <div class="fitx-stat"><small>Burn</small><b>640</b></div>
+                      <div class="fitx-stat"><small>Plan</small><b>PPL</b></div>
+                    </div>
+                    <div>
+                      <div class="fitx-bars">
+                        <span style="height:48%"></span>
+                        <span style="height:76%"></span>
+                        <span style="height:60%"></span>
+                        <span style="height:92%"></span>
+                        <span style="height:72%"></span>
+                        <span style="height:86%"></span>
+                        <span style="height:64%"></span>
+                      </div>
+                      <div class="fitx-days mono"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+                    </div>
+                  </div>
+                  <div class="fitx-panel">
+                    <div class="fitx-ring-wrap">
+                      <svg class="fitx-ring" viewBox="0 0 64 64" aria-hidden="true">
+                        <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="5"/>
+                        <circle cx="32" cy="32" r="26" fill="none" stroke="#7fe9d2" stroke-width="5" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="26" transform="rotate(-90 32 32)"/>
+                        <text x="32" y="36" text-anchor="middle" fill="#f2f6ff" font-size="12" font-family="JetBrains Mono">84%</text>
+                      </svg>
+                      <div style="font-size:11px; color:var(--soft); line-height:1.35;">
+                        <b style="display:block; color:var(--ink); font-size:12px;">Weekly Goal</b>
+                        5 of 6 sessions
+                      </div>
+                    </div>
+                    <div class="fitx-list">
+                      <div class="fitx-item"><span>Upper Strength</span><em>45m</em></div>
+                      <div class="fitx-item"><span>Core &amp; HIIT</span><em>25m</em></div>
+                      <div class="fitx-item"><span>Mobility Flow</span><em>15m</em></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </article>
