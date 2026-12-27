@@ -1,984 +1,2394 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Shivangi Maurya | Aspiring DevOps Engineer & CSE Developer</title>
-  <meta name="description" content="Portfolio of Shivangi Maurya - DevOps Engineer Intern, Final Year B.Tech CSE Student at MGIMT Lucknow (AKTU). Expertise in Docker, Kubernetes, AWS, Java, Spring Boot, Python, Flask, MySQL, SQLite, Power BI, and CI/CD pipelines.">
-  
-  <!-- Google Fonts -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shivangi Maurya — Cloud &amp; AI Enthusiast</title>
+  <meta name="description" content="Portfolio of Shivangi Maurya — Final-year B.Tech CSE (AI) student, Cloud &amp; AI Enthusiast specializing in CI/CD, Docker, AWS, and Terraform.">
+
+  <!-- Google Fonts: JetBrains Mono (headings & tech tags) + Inter (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+
+  <!-- Material Symbols Outlined Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <!-- Portfolio Stylesheet -->
+  <style>/* ==========================================================================
+   Shivangi Maurya — Developer Portfolio Stylesheet
+   Modern dark purple & neon violet-blue glassmorphism theme for GitHub Pages
+   ========================================================================== */
+
+:root {
+  --bg: #0b0714;
+  --surface: rgba(20, 14, 38, 0.72);
+  --card: rgba(26, 19, 48, 0.76);
+  --card-high: rgba(36, 27, 66, 0.88);
+  --primary: #c084fc;
+  --on-primary: #1b0730;
+  --secondary: #38bdf8;
+  --on-secondary: #062238;
+  --accent: #e879f9;
+  --text: #f3eeff;
+  --muted: #b8aed4;
+  --border: rgba(192, 132, 252, 0.22);
+  --border-blue: rgba(56, 189, 248, 0.28);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Reset & Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-fade {
+  animation: pageFadeIn 0.55s ease-out both;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  vertical-align: middle;
+  font-size: 20px;
+}
+
+/* Top Scroll Progress Bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 100;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  box-shadow: 0 0 12px rgba(192, 132, 252, 0.7);
+  transition: width 0.08s linear;
+}
+
+/* Subtle Circuit Background */
+.bg-circuit {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.25;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(192, 132, 252, 0.14), transparent 40%),
+    radial-gradient(circle at 80% 75%, rgba(56, 189, 248, 0.12), transparent 45%);
+}
+
+.container {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Sticky Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(11, 7, 20, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.brand-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card);
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  color: var(--primary);
+  box-shadow: 0 0 14px rgba(192, 132, 252, 0.25);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary);
+}
+
+.nav-cta {
+  color: var(--secondary);
+}
+
+.nav-toggle {
+  display: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+/* Glassmorphism Card */
+.glass-card {
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: transform 0.22s cubic-bezier(0.2, 0, 0, 1),
+              border-color 0.22s ease,
+              box-shadow 0.22s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(192, 132, 252, 0.65);
+  box-shadow: 0 0 30px rgba(192, 132, 252, 0.22);
+}
+
+/* Sections */
+.section {
+  padding: 56px 0;
+  position: relative;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.section-icon {
+  color: var(--secondary);
+  font-size: 26px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.lead-text {
+  font-size: 17px;
+  margin: 0 0 12px;
+}
+
+.muted-text {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 0;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero {
+  padding-top: 40px;
+}
+
+#hero-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-card {
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(26, 19, 48, 0.85), rgba(16, 12, 32, 0.9));
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: var(--card-high);
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.hero-title {
+  margin: 0 0 16px;
+  font-family: var(--font-mono);
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.typing-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(11, 7, 20, 0.88);
+  border: 1px solid var(--border-blue);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  margin-bottom: 18px;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.14);
+}
+
+.prompt-char {
+  color: var(--secondary);
+  font-weight: 700;
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  background: var(--primary);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.hero-subtitle {
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 56ch;
+  margin: 0 0 28px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Buttons with Ripple / Shine */
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transition: left 0.45s ease;
+}
+
+.btn:hover::after {
+  left: 130%;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  padding: 8px 18px;
+  font-size: 13px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 0 22px rgba(192, 132, 252, 0.4);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 30px rgba(192, 132, 252, 0.65);
+}
+
+.btn-secondary {
+  background: var(--card-high);
+  color: var(--text);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
+}
+
+.btn-secondary:hover {
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.45);
+}
+
+/* Hero Profile Visual */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.avatar-orbit {
+  position: relative;
+  width: 290px;
+  height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circuit-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spinSlow 28s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.avatar-ring {
+  width: 236px;
+  height: 236px;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, var(--primary), var(--accent), var(--secondary));
+  box-shadow: 0 0 38px rgba(192, 132, 252, 0.42), 0 0 56px rgba(56, 189, 248, 0.24);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 50%;
+  display: block;
+}
+
+/* =========================================================
+   ABOUT
+   ========================================================= */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+}
+
+.about-bio {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.highlight-item {
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.highlight-item h3 {
+  margin: 0 0 2px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+}
+
+.highlight-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.highlight-icon {
+  color: var(--primary);
+  font-size: 26px;
+}
+
+.icon-blue {
+  color: var(--secondary);
+}
+
+/* =========================================================
+   SKILLS
+   ========================================================= */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.skill-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-top h3 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--card-high);
+  border: 1px solid rgba(192, 132, 252, 0.35);
+  color: var(--primary);
+}
+
+.chip-blue {
+  border-color: rgba(56, 189, 248, 0.35);
+  color: var(--secondary);
+}
+
+.skill-meter {
+  margin-top: auto;
+}
+
+.meter-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.meter-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 0.9s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.meter-blue {
+  background: linear-gradient(90deg, var(--secondary), var(--primary));
+}
+
+/* =========================================================
+   PROJECTS
+   ========================================================= */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.project-card {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.project-subtitle {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--secondary);
+  margin-top: 2px;
+}
+
+.project-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.tag {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--card-high);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.coming-soon-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px dashed var(--border);
+}
+
+/* =========================================================
+   INTERNSHIPS TIMELINE
+   ========================================================= */
+.timeline {
+  list-style: none;
+  margin: 0 0 0 12px;
+  padding: 0 0 0 28px;
+  border-left: 2px solid rgba(192, 132, 252, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -36px;
+  top: 28px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 12px rgba(192, 132, 252, 0.8);
+  border: 3px solid var(--bg);
+}
+
+.dot-blue {
+  background: var(--secondary);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+}
+
+.timeline-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* =========================================================
+   ACADEMICS & LOCKED RESULT MODAL
+   ========================================================= */
+.academics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.academic-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.academic-score {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(11, 7, 20, 0.72);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+}
+
+.score-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.score-detail {
+  font-size: 13px;
+  color: var(--secondary);
+}
+
+.academic-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lock-modal-box {
+  max-width: 520px;
+  padding: 28px;
+}
+
+.lock-gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.lock-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(192, 132, 252, 0.14);
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  color: var(--primary);
+  box-shadow: 0 0 22px rgba(192, 132, 252, 0.25);
+}
+
+.lock-gate h3,
+.unlocked-header h3 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+}
+
+.lock-form {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.lock-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: rgba(11, 7, 20, 0.85);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+
+.lock-form input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.24);
+}
+
+.lock-error {
+  margin: 0;
+  min-height: 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #f472b6;
+}
+
+.unlocked-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-right: 36px;
+}
+
+.marks-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.marks-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.marks-table th,
+.marks-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(192, 132, 252, 0.14);
+}
+
+.marks-table th {
+  background: rgba(11, 7, 20, 0.72);
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+.marks-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================================
+   CERTIFICATES & LIGHTBOX MODAL
+   ========================================================= */
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.cert-card {
+  padding: 14px;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cert-thumb-wrap {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: rgba(11, 7, 20, 0.8);
+}
+
+.cert-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.cert-card:hover .cert-thumb {
+  transform: scale(1.06);
+}
+
+.cert-meta h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cert-meta p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Lightbox Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(6, 4, 14, 0.86);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal-content {
+  position: relative;
+  max-width: 900px;
+  width: 100%;
+  padding: 20px;
+  border-color: rgba(192, 132, 252, 0.6);
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.modal-img {
+  width: 100%;
+  max-height: 737px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
+.modal-caption {
+  padding-top: 14px;
+}
+
+.modal-caption h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+}
+
+.modal-caption p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* =========================================================
+   RESUME BANNER & CONTACT
+   ========================================================= */
+.resume-banner {
+  padding: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.resume-banner .section-title {
+  margin-bottom: 8px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-link-card {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.contact-link-card h3 {
+  margin: 0 0 2px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+}
+
+.contact-link-card p {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.arrow-icon {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.contact-form {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(11, 7, 20, 0.78);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.2);
+}
+
+.form-status {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--secondary);
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  margin-top: 32px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.footer-top {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* Scroll Reveal Animations */
+.reveal.is-visible .stagger-item {
+  animation: fadeUp 0.55s cubic-bezier(0.2, 0, 0, 1) both;
+  animation-delay: calc(var(--stagger, 0) * 75ms);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0.9; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cert-card:hover,
+.contact-link-card:hover,
+.highlight-item:hover {
+  transform: translateY(-4px);
+}
+
+.chip {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 12px rgba(192, 132, 252, 0.32);
+}
+
+@media (min-width: 681px) {
+  .projects-grid > .project-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .hero-card,
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .skills-grid,
+  .certs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-card { padding: 28px 20px; }
+  .skills-grid,
+  .projects-grid,
+  .certs-grid {
+    grid-template-columns: 1fr;
+  }
+  .nav-toggle { display: inline-flex; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: rgba(11, 7, 20, 0.96);
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-links.open { display: flex; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
 </head>
-<body>
+<body class="page-fade">
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Background Canvas Animation -->
-  <canvas id="particleCanvas"></canvas>
+  <!-- Subtle Circuit Background Layer -->
+  <div class="bg-circuit" aria-hidden="true"></div>
 
-  <!-- Navigation Bar -->
+  <!-- Sticky Navigation Bar -->
   <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#hero" class="logo">
-        <span class="logo-icon"><i class="fa-solid fa-code"></i></span>
-        <span class="logo-text">Shivangi <span class="highlight">Maurya</span></span>
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-badge">
+          <span class="material-symbols-outlined" aria-hidden="true">smart_toy</span>
+        </span>
+        <span class="brand-name">shivangi.dev</span>
       </a>
 
-      <nav class="nav-menu" id="navMenu">
-        <a href="#hero" class="nav-link active">Home</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+
+      <nav id="nav-links" class="nav-links" aria-label="Primary navigation">
         <a href="#about" class="nav-link">About</a>
         <a href="#skills" class="nav-link">Skills</a>
         <a href="#projects" class="nav-link">Projects</a>
-        <a href="#experience" class="nav-link">Journey</a>
-        <a href="#certificates" class="nav-link">Certifications</a>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#internships" class="nav-link">Internships</a>
+        <a href="#academics" class="nav-link">Academics</a>
+        <a href="#certificates" class="nav-link">Certificates</a>
+        <a href="#resume" class="nav-link">Resume</a>
+        <a href="#contact" class="nav-link nav-cta">Contact</a>
       </nav>
-
-      <div class="nav-actions">
-        <a href="Shivangi_Maurya_Resume.pdf" download="Shivangi_Maurya_Resume.pdf" class="btn btn-primary btn-sm nav-resume-btn">
-          <i class="fa-solid fa-download"></i> Resume
-        </a>
-
-        <!-- 3-Dots Dropdown Trigger -->
-        <div class="three-dots-wrapper">
-          <button class="three-dots-btn" id="threeDotsBtn" title="Quick Options" aria-label="More Options">
-            <i class="fa-solid fa-ellipsis-vertical"></i>
-          </button>
-          <div class="three-dots-menu" id="threeDotsMenu">
-            <div class="menu-header">Quick Utilities</div>
-            <a href="javascript:void(0)" onclick="openResumeModal()"><i class="fa-solid fa-file-pdf"></i> View Resume Modal</a>
-            <a href="javascript:void(0)" onclick="scrollToSection('certificates')"><i class="fa-solid fa-certificate"></i> Certifications Gallery</a>
-            <a href="javascript:void(0)" onclick="scrollToSection('education')"><i class="fa-solid fa-graduation-cap"></i> Academic Status (2027)</a>
-            <div class="menu-divider"></div>
-            <a href="https://github.com/mauryashivi199-ui" target="_blank"><i class="fa-brands fa-github"></i> GitHub Profile</a>
-            <a href="https://linkedin.com/in/shivangi-27s" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn Profile</a>
-            <a href="mailto:mauryashivi199@gmail.com"><i class="fa-solid fa-envelope"></i> Send Email</a>
-            <div class="menu-divider"></div>
-            <a href="javascript:void(0)" onclick="toggleParticleTheme()"><i class="fa-solid fa-wand-magic-sparkles"></i> Toggle Ambient FX</a>
-          </div>
-        </div>
-
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation Menu">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-      </div>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section id="hero" class="hero-section">
-    <div class="hero-container">
-      <div class="hero-content fade-in-up">
-        <div class="status-badge">
-          <span class="pulse-dot"></span>
-          <span>Currently Working in DevOps &bull; Final Year B.Tech CSE</span>
-        </div>
-        
-        <div class="hero-greeting">Hi, I'm</div>
-        <h1 class="hero-title">
-          <span class="gradient-text">Shivangi Maurya</span>
-        </h1>
+  <main>
+    <!-- =========================================================
+         1. HERO SECTION
+    ========================================================= -->
+    <section id="hero" class="hero section">
+      <canvas id="hero-particles" aria-hidden="true"></canvas>
+      <div class="hero-gradient-bg" aria-hidden="true"></div>
 
-        <div class="hero-roles">
-          <span class="role-pill">Aspiring DevOps Engineer</span>
-          <span class="role-pill">DevOps Engineer Intern</span>
-          <span class="role-pill">Java & Full-Stack Developer</span>
-        </div>
+      <div class="container hero-card glass-card">
+        <div class="hero-content">
+          <span class="status-pill">
+            <span class="material-symbols-outlined" aria-hidden="true">memory</span>
+            B.Tech CSE (AI) · Class of 2027
+          </span>
 
-        <p class="hero-description">
-          Passionate B.Tech CSE student with hands-on experience in Linux, Docker, AWS EC2, CI/CD pipelines, and full-stack development. Seeking a DevOps internship or junior role to build and automate scalable infrastructure while contributing real-world engineering impact.
-        </p>
+          <h1 class="hero-title">Shivangi Maurya</h1>
 
-        <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">
-            View My Work <i class="fa-solid fa-arrow-right"></i>
-          </a>
-          <button class="btn btn-secondary" onclick="openResumeModal()">
-            <i class="fa-solid fa-download"></i> Download Resume
-          </button>
-          <a href="#contact" class="btn btn-outline">
-            <i class="fa-solid fa-paper-plane"></i> Contact Me
-          </a>
-        </div>
-
-        <div class="hero-socials-row">
-          <span class="social-label">Find me on</span>
-          <div class="social-icons-group">
-            <a href="https://github.com/mauryashivi199-ui" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
-            <a href="https://linkedin.com/in/shivangi-27s" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="mailto:mauryashivi199@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
-          </div>
-        </div>
-
-        <div class="hero-tech-pills">
-          <span class="pill"><i class="fa-brands fa-linux"></i> Linux</span>
-          <span class="pill"><i class="fa-brands fa-aws"></i> AWS EC2</span>
-          <span class="pill"><i class="fa-brands fa-docker"></i> Docker</span>
-          <span class="pill"><i class="fa-solid fa-dharmachakra"></i> Kubernetes</span>
-          <span class="pill"><i class="fa-solid fa-bolt"></i> CI/CD</span>
-          <span class="pill"><i class="fa-brands fa-python"></i> Python</span>
-          <span class="pill"><i class="fa-brands fa-java"></i> Java</span>
-          <span class="pill"><i class="fa-solid fa-chart-pie"></i> Power BI</span>
-        </div>
-      </div>
-
-      <!-- HERO RIGHT 3D HOLOGRAM DEVOPS TERMINAL GRAPHIC -->
-      <div class="hero-graphic-wrapper fade-in-up delay-200">
-        <div class="cyber-window-card">
-          <div class="window-header">
-            <div class="window-dots">
-              <span class="dot red"></span>
-              <span class="dot yellow"></span>
-              <span class="dot green"></span>
-            </div>
-            <div class="window-title">_devops@portfolio:~</div>
-            <div class="window-status"><span class="live-pulse"></span> LIVE</div>
+          <!-- Terminal-style typing tagline -->
+          <div class="typing-box" aria-label="Role tagline">
+            <span class="prompt-char" aria-hidden="true">$</span>
+            <span id="typing-text" data-text="Cloud &amp; AI Enthusiast | CI/CD, Docker, AWS">Cloud &amp; AI Enthusiast | CI/CD, Docker, AWS</span>
+            <span class="typing-cursor" aria-hidden="true"></span>
           </div>
 
-          <div class="window-body">
-            <img src="devops_hologram_globe.jpg" alt="3D Holographic DevOps Globe Animation" class="hologram-img">
-            
-            <!-- FLOATING BADGES INSIDE GRAPHIC -->
-            <div class="holo-badge code-badge">
-              <span class="badge-icon"><i class="fa-solid fa-code"></i></span>
-              <div>
-                <strong>CODE</strong>
-                <small>Build & Commit</small>
-              </div>
-            </div>
-
-            <div class="holo-badge monitor-badge">
-              <span class="badge-icon"><i class="fa-solid fa-infinity"></i></span>
-              <div>
-                <strong>MONITOR</strong>
-                <small>Observe & Improve</small>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT & BIOGRAPHY SECTION -->
-  <section id="about" class="about-section">
-    <div class="section-container">
-      <div class="section-header text-center reveal">
-        <span class="sub-heading"><i class="fa-solid fa-user-gear"></i> Background Profile</span>
-        <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
-        <div class="heading-line"></div>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-bio-card glass-card reveal">
-          <h3><i class="fa-solid fa-laptop-code"></i> Engineering Profile</h3>
-          <p>
-            I am <strong>Shivangi Maurya</strong>, a <strong>Final Year B.Tech Computer Science & Engineering student</strong> at <strong>MGIMT Lucknow</strong> (affiliated to <strong>AKTU Lucknow</strong>), graduating in <strong>2027</strong>.
-          </p>
-          <p>
-            During my internship at <strong>mCarbon Tech Innovation Pvt. Ltd.</strong> (June 15, 2026 – August 14, 2026) in the <strong>Engineering Department</strong>, I built production-grade AI RAG chatbot systems, hardened Kubernetes security (QoS, Pod Security Standards, PodDisruptionBudgets), and engineered automated GitOps CI/CD pipelines (GitHub &rarr; Jenkins &rarr; Harbor &rarr; ArgoCD).
-          </p>
-          <p>
-            My technical repertoire includes <strong>Linux, Docker, Kubernetes, AWS (EC2/S3), Jenkins, GitHub Actions, Terraform, ArgoCD, Helm, Python, Flask, Node.js, Java, C++, MySQL, MongoDB, ChromaDB, and Power BI</strong>.
+          <p class="hero-subtitle">
+            Final-year Computer Science (AI) undergraduate building automated CI/CD pipelines, multi-cloud Terraform infrastructure, and retrieval-augmented AI systems.
           </p>
 
-          <div class="stats-row">
-            <div class="stat-box">
-              <span class="stat-num">Final Year</span>
-              <span class="stat-label">B.Tech CSE Student</span>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary ripple-btn">
+              <span class="material-symbols-outlined" aria-hidden="true">rocket_launch</span>
+              View Projects
+            </a>
+            <a href="uploads/shivangi_maurya_resume_-e4446a.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary ripple-btn">
+              <span class="material-symbols-outlined" aria-hidden="true">description</span>
+              Download Resume
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="avatar-orbit">
+            <svg class="circuit-ring" viewBox="0 0 320 320" aria-hidden="true">
+              <circle cx="160" cy="160" r="154" fill="none" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="18 10 6 10" opacity="0.7"></circle>
+              <circle cx="160" cy="160" r="144" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="32 14" opacity="0.65"></circle>
+              <circle cx="160" cy="6" r="4" fill="#38bdf8"></circle>
+              <circle cx="314" cy="160" r="4" fill="#c084fc"></circle>
+              <circle cx="160" cy="314" r="4" fill="#38bdf8"></circle>
+              <circle cx="6" cy="160" r="4" fill="#c084fc"></circle>
+            </svg>
+            <div class="avatar-ring">
+              <img src="images/PHOTO.jpeg" alt="Portrait of Shivangi Maurya" class="avatar-img">
             </div>
-            <div class="stat-box">
-              <span class="stat-num">DevOps</span>
-              <span class="stat-label">Engineer Intern (mCarbon)</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-num">2027</span>
-              <span class="stat-label">AKTU Passing Year</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="profile-display-card glass-card reveal text-center">
-          <div class="hd-profile-box">
-            <img src="shivangi_blazer_hd.jpg" alt="Shivangi Maurya Professional Black Blazer HD Profile">
-          </div>
-          <h3>Shivangi Maurya</h3>
-          <p class="role-subtitle">Aspiring DevOps Engineer &bull; Final Year B.Tech CSE</p>
-          <p class="location-tag"><i class="fa-solid fa-location-dot"></i> Lucknow, Uttar Pradesh, India</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS SECTION -->
-  <section id="skills" class="skills-section">
-    <div class="section-container">
-      <div class="section-header text-center reveal">
-        <span class="sub-heading"><i class="fa-solid fa-microchip"></i> Technical Capabilities</span>
-        <h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
-        <div class="heading-line"></div>
-      </div>
-
-      <div class="skills-grid">
-        <div class="skill-category-card glass-card reveal">
-          <h3><i class="fa-solid fa-server"></i> DevOps & Cloud Infrastructure</h3>
-          <div class="skill-tags">
-            <span class="tag"><i class="fa-brands fa-linux"></i> Linux</span>
-            <span class="tag"><i class="fa-brands fa-docker"></i> Docker</span>
-            <span class="tag"><i class="fa-solid fa-dharmachakra"></i> Kubernetes</span>
-            <span class="tag"><i class="fa-brands fa-jenkins"></i> Jenkins</span>
-            <span class="tag"><i class="fa-brands fa-github"></i> GitHub Actions</span>
-            <span class="tag"><i class="fa-solid fa-cloud"></i> Terraform</span>
-            <span class="tag"><i class="fa-solid fa-diagram-project"></i> ArgoCD</span>
-            <span class="tag"><i class="fa-solid fa-cubes"></i> Helm</span>
-            <span class="tag"><i class="fa-brands fa-aws"></i> AWS EC2 / S3</span>
-            <span class="tag"><i class="fa-solid fa-key"></i> IAM Basics</span>
-          </div>
-        </div>
-
-        <div class="skill-category-card glass-card reveal">
-          <h3><i class="fa-solid fa-code"></i> Languages & Frameworks</h3>
-          <div class="skill-tags">
-            <span class="tag"><i class="fa-brands fa-python"></i> Python</span>
-            <span class="tag"><i class="fa-solid fa-terminal"></i> Bash</span>
-            <span class="tag"><i class="fa-brands fa-js"></i> JavaScript</span>
-            <span class="tag"><i class="fa-solid fa-code"></i> C++</span>
-            <span class="tag"><i class="fa-brands fa-java"></i> Java</span>
-            <span class="tag"><i class="fa-solid fa-pepper-hot"></i> Flask</span>
-            <span class="tag"><i class="fa-brands fa-node-js"></i> Node.js</span>
-            <span class="tag"><i class="fa-solid fa-cubes"></i> Django</span>
-            <span class="tag"><i class="fa-brands fa-react"></i> React.js</span>
-            <span class="tag"><i class="fa-brands fa-html5"></i> HTML5 / CSS3</span>
-          </div>
-        </div>
-
-        <div class="skill-category-card glass-card reveal">
-          <h3><i class="fa-solid fa-database"></i> Databases & Analytics Tools</h3>
-          <div class="skill-tags">
-            <span class="tag"><i class="fa-solid fa-database"></i> MySQL</span>
-            <span class="tag"><i class="fa-solid fa-leaf"></i> MongoDB</span>
-            <span class="tag"><i class="fa-solid fa-vector-square"></i> ChromaDB</span>
-            <span class="tag"><i class="fa-solid fa-database"></i> SQLite</span>
-            <span class="tag"><i class="fa-solid fa-chart-pie"></i> Power BI</span>
-            <span class="tag"><i class="fa-solid fa-code-branch"></i> Git / GitHub</span>
-            <span class="tag"><i class="fa-solid fa-microchip"></i> VS Code</span>
-            <span class="tag"><i class="fa-solid fa-paper-plane"></i> Postman</span>
-            <span class="tag"><i class="fa-brands fa-npm"></i> npm</span>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PROJECTS SECTION (RESUME MATCHED) -->
-  <section id="projects" class="projects-section">
-    <div class="section-container">
-      <div class="section-header text-center reveal">
-        <span class="sub-heading"><i class="fa-solid fa-rocket"></i> Selected Work</span>
-        <h2 class="section-title">My <span class="gradient-text">Projects</span></h2>
-        <div class="heading-line"></div>
-      </div>
+    <!-- =========================================================
+         2. ABOUT SECTION
+    ========================================================= -->
+    <section id="about" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="material-symbols-outlined section-icon" aria-hidden="true">smart_toy</span>
+          <h2 class="section-title">About</h2>
+        </div>
 
-      <!-- CATEGORY SUBTITLE 1 -->
-      <div class="project-category-title reveal">
-        <span class="category-dash">—</span> DEVOPS & CLOUD AUTOMATION PROJECTS
-      </div>
-
-      <div class="projects-grid mb-5">
-        <!-- PROJECT 1: AI RAG CHAT SYSTEM (LIVE) -->
-        <div class="project-card glass-card reveal">
-          <div class="project-preview-header">
-            <span class="project-type-pill">LIVE PROJECT</span>
-            <img src="project_rag_preview.jpg" alt="AI RAG Chat System UI Preview" class="project-preview-img">
-          </div>
-
-          <div class="project-body">
-            <h3 class="project-title">AI RAG Chat System</h3>
-            <p class="project-desc">
-              Built a production-grade multi-user RAG chatbot from scratch with authentication, profile settings, and a ChatGPT-style UI. Integrated ChromaDB vector store and sentence-transformer embeddings for context-aware retrieval, plus live web search.
+        <div class="about-grid">
+          <div class="glass-card about-bio tilt-card">
+            <p class="lead-text">
+              I am a final-year B.Tech CSE (Artificial Intelligence) student graduating in 2027, focused on designing resilient cloud infrastructure, automated DevOps workflows, and applied AI systems.
             </p>
+            <p class="muted-text">
+              From provisioning multi-cloud environments with Terraform and orchestrating containers with Docker and Kubernetes to building RAG-based AI assistants, I turn complex operational workflows into clean, automated software.
+            </p>
+          </div>
 
-            <div class="project-tech">
-              <span>Python</span>
-              <span>Flask</span>
-              <span>ChromaDB</span>
-              <span>Sentence-Transformers</span>
-              <span>OpenRouter API</span>
+          <div class="about-highlights">
+            <div class="glass-card highlight-item stagger-item">
+              <span class="material-symbols-outlined highlight-icon" aria-hidden="true">cloud_done</span>
+              <div>
+                <h3>Cloud &amp; IaC</h3>
+                <p>AWS, Azure, GCP &amp; Terraform</p>
+              </div>
             </div>
+            <div class="glass-card highlight-item stagger-item">
+              <span class="material-symbols-outlined highlight-icon" aria-hidden="true">deployed_code</span>
+              <div>
+                <h3>DevOps &amp; GitOps</h3>
+                <p>Jenkins, GitHub Actions, Docker &amp; ArgoCD</p>
+              </div>
+            </div>
+            <div class="glass-card highlight-item stagger-item">
+              <span class="material-symbols-outlined highlight-icon" aria-hidden="true">memory</span>
+              <div>
+                <h3>Applied AI &amp; RAG</h3>
+                <p>Retrieval-augmented generation &amp; Python</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- =========================================================
+         3. SKILLS SECTION (Animated chips & progress bars on scroll)
+    ========================================================= -->
+    <section id="skills" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="material-symbols-outlined section-icon" aria-hidden="true">developer_board</span>
+          <h2 class="section-title">Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+          <article class="glass-card skill-card tilt-card stagger-item">
+            <div class="card-top">
+              <h3>DevOps &amp; Cloud</h3>
+              <span class="material-symbols-outlined" aria-hidden="true">cloud</span>
+            </div>
+            <div class="chip-group">
+              <span class="chip">Kubernetes</span>
+              <span class="chip">Helm</span>
+              <span class="chip">ArgoCD</span>
+              <span class="chip">Jenkins</span>
+              <span class="chip">Docker</span>
+              <span class="chip">Harbor</span>
+              <span class="chip">GitHub Actions</span>
+              <span class="chip">Terraform</span>
+              <span class="chip">AWS</span>
+            </div>
+            <div class="skill-meter">
+              <div class="meter-label"><span>GitOps &amp; Infra</span><span>92%</span></div>
+              <div class="meter-track"><div class="meter-fill" data-width="92%"></div></div>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card tilt-card stagger-item">
+            <div class="card-top">
+              <h3>Security</h3>
+              <span class="material-symbols-outlined icon-blue" aria-hidden="true">shield</span>
+            </div>
+            <div class="chip-group">
+              <span class="chip chip-blue">Pod Security Standards</span>
+              <span class="chip chip-blue">Pod Security Admission</span>
+              <span class="chip chip-blue">Dockerfile Hardening</span>
+              <span class="chip chip-blue">RBAC</span>
+            </div>
+            <div class="skill-meter">
+              <div class="meter-label"><span>Container Security</span><span>86%</span></div>
+              <div class="meter-track"><div class="meter-fill meter-blue" data-width="86%"></div></div>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card tilt-card stagger-item">
+            <div class="card-top">
+              <h3>Languages</h3>
+              <span class="material-symbols-outlined" aria-hidden="true">code_blocks</span>
+            </div>
+            <div class="chip-group">
+              <span class="chip">Python</span>
+              <span class="chip">Bash</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">C++</span>
+            </div>
+            <div class="skill-meter">
+              <div class="meter-label"><span>Scripting &amp; Core</span><span>90%</span></div>
+              <div class="meter-track"><div class="meter-fill" data-width="90%"></div></div>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card tilt-card stagger-item">
+            <div class="card-top">
+              <h3>Backend &amp; Databases</h3>
+              <span class="material-symbols-outlined icon-blue" aria-hidden="true">database</span>
+            </div>
+            <div class="chip-group">
+              <span class="chip chip-blue">Flask</span>
+              <span class="chip chip-blue">Node.js</span>
+              <span class="chip chip-blue">Django</span>
+              <span class="chip chip-blue">REST APIs</span>
+              <span class="chip chip-blue">MySQL</span>
+              <span class="chip chip-blue">MongoDB</span>
+            </div>
+            <div class="skill-meter">
+              <div class="meter-label"><span>APIs &amp; Data</span><span>88%</span></div>
+              <div class="meter-track"><div class="meter-fill meter-blue" data-width="88%"></div></div>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card tilt-card stagger-item">
+            <div class="card-top">
+              <h3>Frontend</h3>
+              <span class="material-symbols-outlined" aria-hidden="true">web</span>
+            </div>
+            <div class="chip-group">
+              <span class="chip">React.js</span>
+              <span class="chip">HTML5</span>
+              <span class="chip">CSS3</span>
+              <span class="chip">JavaScript (ES6+)</span>
+            </div>
+            <div class="skill-meter">
+              <div class="meter-label"><span>UI Engineering</span><span>85%</span></div>
+              <div class="meter-track"><div class="meter-fill" data-width="85%"></div></div>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card tilt-card stagger-item">
+            <div class="card-top">
+              <h3>Tools &amp; AI</h3>
+              <span class="material-symbols-outlined icon-blue" aria-hidden="true">terminal</span>
+            </div>
+            <div class="chip-group">
+              <span class="chip chip-blue">Git &amp; GitHub</span>
+              <span class="chip chip-blue">Rocky Linux</span>
+              <span class="chip chip-blue">ChromaDB</span>
+              <span class="chip chip-blue">Ollama</span>
+              <span class="chip chip-blue">Postman</span>
+              <span class="chip chip-blue">NFS</span>
+            </div>
+            <div class="skill-meter">
+              <div class="meter-label"><span>Systems &amp; RAG</span><span>89%</span></div>
+              <div class="meter-track"><div class="meter-fill meter-blue" data-width="89%"></div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. PROJECTS SECTION
+    ========================================================= -->
+    <section id="projects" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="material-symbols-outlined section-icon" aria-hidden="true">rocket_launch</span>
+          <h2 class="section-title">Projects</h2>
+        </div>
+
+        <div class="projects-grid">
+          <!-- FITXGUIDE -->
+          <article class="glass-card project-card tilt-card stagger-item">
+            <div class="project-body">
+              <div class="card-top">
+                <div>
+                  <h3>FITXGUIDE</h3>
+                  <span class="project-subtitle">Fitness Guidance Platform</span>
+                </div>
+                <span class="material-symbols-outlined" aria-hidden="true">fitness_center</span>
+              </div>
+              <p class="muted-text">
+                Personalized fitness guidance project delivering structured workout plans, goal tracking, and backend-driven training recommendations.
+              </p>
+            </div>
             <div class="project-footer">
-              <button onclick="openProjectModal('rag')" class="btn btn-sm btn-primary">
-                <i class="fa-solid fa-globe"></i> Live System Details
+              <div class="chip-group">
+                <span class="tag">JavaScript</span>
+                <span class="tag">REST API</span>
+                <span class="tag">Vercel</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://fitxguide-backend.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm ripple-btn">
+                  Live Demo
+                  <span class="material-symbols-outlined" aria-hidden="true">north_east</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CrewZen HRMS -->
+          <article class="glass-card project-card tilt-card stagger-item">
+            <div class="project-body">
+              <div class="card-top">
+                <div>
+                  <h3>CrewZen HRMS</h3>
+                  <span class="project-subtitle">HR Management Platform</span>
+                </div>
+                <span class="material-symbols-outlined icon-blue" aria-hidden="true">groups</span>
+              </div>
+              <p class="muted-text">
+                Modern HR management platform streamlining employee onboarding, attendance tracking, leave approvals, and team administration.
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="chip-group">
+                <span class="tag">JavaScript</span>
+                <span class="tag">Python</span>
+                <span class="tag">Vercel</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://crewzen-hrms.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm ripple-btn">
+                  Live Demo
+                  <span class="material-symbols-outlined" aria-hidden="true">north_east</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- EduTrack -->
+          <article class="glass-card project-card tilt-card stagger-item">
+            <div class="project-body">
+              <div class="card-top">
+                <div>
+                  <h3>EduTrack</h3>
+                  <span class="project-subtitle">Multi-Institution SaaS</span>
+                </div>
+                <span class="material-symbols-outlined" aria-hidden="true">hub</span>
+              </div>
+              <p class="muted-text">
+                Multi-institution SaaS on AWS provisioned with modular Terraform infrastructure and automated CI/CD deployment pipelines.
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="chip-group">
+                <span class="tag">AWS</span>
+                <span class="tag">Terraform</span>
+                <span class="tag">CI/CD</span>
+              </div>
+              <div class="project-actions">
+                <span class="coming-soon-badge">Architecture &amp; IaC</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- RAG-based AI Project -->
+          <article class="glass-card project-card tilt-card stagger-item">
+            <div class="project-body">
+              <div class="card-top">
+                <div>
+                  <h3>ContextIQ RAG</h3>
+                  <span class="project-subtitle">RAG-Based AI Project</span>
+                </div>
+                <span class="material-symbols-outlined icon-blue" aria-hidden="true">auto_awesome</span>
+              </div>
+              <p class="muted-text">
+                Retrieval-Augmented Generation AI assistant indexing technical documents into vector embeddings for grounded, citation-backed answers.
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="chip-group">
+                <span class="tag">Python</span>
+                <span class="tag">RAG</span>
+                <span class="tag">Docker</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/mauryashivi199-ui/rag-project" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm ripple-btn">
+                  GitHub
+                  <span class="material-symbols-outlined" aria-hidden="true">north_east</span>
+                </a>
+                <span class="coming-soon-badge">Live demo coming soon</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- EmotionMusicProject -->
+          <article class="glass-card project-card tilt-card stagger-item">
+            <div class="project-body">
+              <div class="card-top">
+                <div>
+                  <h3>EmotionMusicProject</h3>
+                  <span class="project-subtitle">Emotion-Aware Music &amp; Power BI Analytics</span>
+                </div>
+                <span class="material-symbols-outlined" aria-hidden="true">music_note</span>
+              </div>
+              <p class="muted-text">
+                Desktop-based emotion detection and music recommendation application paired with Power BI analytics dashboards for mood-driven listening insights.
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="chip-group">
+                <span class="tag">Power BI</span>
+                <span class="tag">Python</span>
+                <span class="tag">Data Analytics</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/mauryashivi199-ui/EmotionMusicProject" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm ripple-btn">
+                  GitHub
+                  <span class="material-symbols-outlined" aria-hidden="true">north_east</span>
+                </a>
+                <span class="coming-soon-badge">Runs Locally (Desktop)</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. INTERNSHIPS TIMELINE SECTION
+    ========================================================= -->
+    <section id="internships" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="material-symbols-outlined section-icon" aria-hidden="true">timeline</span>
+          <h2 class="section-title">Internships</h2>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item stagger-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <article class="glass-card timeline-card tilt-card">
+              <div class="card-top">
+                <div>
+                  <h3>DevOps Engineer Intern</h3>
+                  <span class="project-subtitle">mCarbon Tech Innovation Pvt. Ltd. · 15 Jun 2026 – 14 Aug 2026 (2 mos)</span>
+                </div>
+                <span class="material-symbols-outlined" aria-hidden="true">settings_suggest</span>
+              </div>
+              <p class="muted-text">
+                Built a self-managed Kubernetes cluster (kubeadm, Calico CNI, containerd), automated GitOps CI/CD pipelines with Jenkins, Harbor, Helm, and ArgoCD, and implemented Pod Security Standards.
+              </p>
+              <div class="chip-group">
+                <span class="chip">Docker</span>
+                <span class="chip">Jenkins</span>
+                <span class="chip">Kubernetes</span>
+                <span class="chip">Helm</span>
+                <span class="chip">ArgoCD</span>
+                <span class="chip">Harbor</span>
+              </div>
+            </article>
+          </li>
+
+          <li class="timeline-item stagger-item">
+            <span class="timeline-dot dot-blue" aria-hidden="true"></span>
+            <article class="glass-card timeline-card tilt-card">
+              <div class="card-top">
+                <div>
+                  <h3>Cloud Computing Intern</h3>
+                  <span class="project-subtitle">Skill Nexis · Sep 2026 – Oct 2026 (6 Weeks)</span>
+                </div>
+                <span class="material-symbols-outlined icon-blue" aria-hidden="true">cloud_queue</span>
+              </div>
+              <p class="muted-text">
+                Completed a 6-week online internship in Cloud Computing with AWS, gaining hands-on exposure to AWS core services, IAM, EC2, S3, and cloud infrastructure provisioning.
+              </p>
+              <div class="chip-group">
+                <span class="chip chip-blue">AWS</span>
+                <span class="chip chip-blue">Cloud Computing</span>
+                <span class="chip chip-blue">Cloud Infrastructure</span>
+              </div>
+            </article>
+          </li>
+
+          <li class="timeline-item stagger-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <article class="glass-card timeline-card tilt-card">
+              <div class="card-top">
+                <div>
+                  <h3>Technical Writer Intern</h3>
+                  <span class="project-subtitle">PearlThoughts · Sep 2026 – Oct 2026 (2 mos)</span>
+                </div>
+                <span class="material-symbols-outlined" aria-hidden="true">edit_document</span>
+              </div>
+              <p class="muted-text">
+                Participated in development activities and authored structured project documentation, cloud architecture guides, and developer references.
+              </p>
+              <div class="chip-group">
+                <span class="chip">Technical Writing</span>
+                <span class="chip">Documentation</span>
+                <span class="chip">DevOps</span>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5B. ACADEMICS SECTION (Education & Locked Results)
+    ========================================================= -->
+    <section id="academics" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="material-symbols-outlined section-icon" aria-hidden="true">school</span>
+          <h2 class="section-title">Academics</h2>
+        </div>
+
+        <div class="academics-grid">
+          <!-- B.Tech CSE (AI) -->
+          <article class="glass-card academic-card tilt-card stagger-item">
+            <div class="card-top">
+              <div>
+                <h3>B.Tech — CSE (AI)</h3>
+                <span class="project-subtitle">MGIMT, Lucknow (AKTU) · 2023 – 2027</span>
+              </div>
+              <span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span>
+            </div>
+            <p class="muted-text">
+              Final-year undergraduate specializing in Artificial Intelligence, Cloud Computing, and DevOps Engineering.
+            </p>
+            <div class="chip-group">
+              <span class="chip">OS</span>
+              <span class="chip">Networks</span>
+              <span class="chip">DBMS</span>
+              <span class="chip">DSA</span>
+            </div>
+            <div class="academic-footer">
+              <span class="coming-soon-badge">Pursuing · Class of 2027</span>
+            </div>
+          </article>
+
+          <!-- Class XII -->
+          <article class="glass-card academic-card tilt-card stagger-item">
+            <div class="card-top">
+              <div>
+                <h3>Class XII (Intermediate)</h3>
+                <span class="project-subtitle">UP Board · Science (PCM) · 2023</span>
+              </div>
+              <span class="material-symbols-outlined icon-blue" aria-hidden="true">menu_book</span>
+            </div>
+            <p class="muted-text">
+              M Islamia Girls Inter College, Ayodhya · First Division with Distinction in General Hindi &amp; English.
+            </p>
+            <div class="academic-score">
+              <span class="score-value">64.0%</span>
+              <span class="score-detail">320 / 500</span>
+            </div>
+            <div class="academic-footer">
+              <button type="button" class="btn btn-secondary btn-sm lock-btn ripple-btn" data-result-id="12th">
+                <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+                Locked Result
               </button>
-              <span class="dev-badge"><span class="live-dot"></span> LIVE</span>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <!-- PROJECT 2: AUTO LOG ARCHIVER & ALERTING SYSTEM -->
-        <div class="project-card glass-card reveal">
-          <div class="project-preview-header">
-            <span class="project-type-pill">DEVOPS & AWS</span>
-            <img src="project_log_archiver_preview.jpg" alt="Auto Log Archiver & Alerting System UI" class="project-preview-img">
-          </div>
-
-          <div class="project-body">
-            <h3 class="project-title">Auto Log Archiver & Alerting System</h3>
-            <p class="project-desc">
-              Automated log compression, archival to AWS S3, and email/Slack alerting using Python & Bash. Containerized with Docker, deployed on AWS EC2, and built CI/CD pipeline via GitHub Actions for automated build, test & deploy with log rotation policies.
-            </p>
-
-            <div class="project-tech">
-              <span>Python</span>
-              <span>Docker</span>
-              <span>AWS S3</span>
-              <span>AWS EC2</span>
-              <span>GitHub Actions</span>
-            </div>
-
-            <div class="project-footer">
-              <a href="https://github.com/mauryashivi199-ui" target="_blank" class="github-btn">
-                <i class="fa-brands fa-github"></i> GitHub
-              </a>
-              <span class="dev-badge"><span class="blue-dot"></span> AUTOMATED</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- PROJECT 3: EMPLOYEE MANAGEMENT SYSTEM (EMS) -->
-        <div class="project-card glass-card reveal">
-          <div class="project-preview-header">
-            <span class="project-type-pill">DEVOPS PROJECT</span>
-            <img src="project_ems_preview.jpg" alt="Employee Management System EMS Dashboard Preview" class="project-preview-img">
-          </div>
-
-          <div class="project-body">
-            <h3 class="project-title">Employee Management System (EMS)</h3>
-            <p class="project-desc">
-              Built and deployed a full-stack EMS on the company's Kubernetes server with GPS-geofenced attendance, real-time admin-employee chat, and a Chart.js analytics dashboard. Set up complete GitOps pipeline (GitHub to Jenkins to Harbor to ArgoCD) with Helm charts.
-            </p>
-
-            <div class="project-tech">
-              <span>Flask</span>
-              <span>MySQL</span>
-              <span>Kubernetes</span>
-              <span>Docker</span>
-              <span>Helm</span>
-              <span>Jenkins</span>
-              <span>ArgoCD</span>
-            </div>
-
-            <div class="project-footer">
-              <a href="https://github.com/mauryashivi199-ui/employee-management-system.git" target="_blank" class="github-btn">
-                <i class="fa-brands fa-github"></i> GitHub
-              </a>
-              <span class="dev-badge"><span class="blue-dot"></span> DEPLOYED</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- CATEGORY SUBTITLE 2 -->
-      <div class="project-category-title reveal">
-        <span class="category-dash">—</span> WEB & SOFTWARE DEVELOPMENT PROJECTS
-      </div>
-
-      <div class="projects-grid">
-        <!-- PROJECT 4: EMOTION-BASED MUSIC RECOMMENDATION SYSTEM -->
-        <div class="project-card glass-card reveal">
-          <div class="project-preview-header">
-            <span class="project-type-pill">AI & ML PROJECT</span>
-            <img src="project_emotion_music_preview.jpg" alt="Emotion-Based Music Recommendation System UI Preview" class="project-preview-img">
-          </div>
-
-          <div class="project-body">
-            <h3 class="project-title">Emotion-Based Music Recommendation System</h3>
-            <p class="project-desc">
-              Facial emotion detection via OpenCV and Machine Learning model; mapped detected moods (happy, neutral, calm) to curated Spotify playlists in real-time. Built Flask web interface and trained classification model on facial expression datasets.
-            </p>
-
-            <div class="project-tech">
-              <span>Python</span>
-              <span>OpenCV</span>
-              <span>Machine Learning</span>
-              <span>Flask</span>
-              <span>Spotify API</span>
-            </div>
-
-            <div class="project-footer">
-              <a href="https://github.com/mauryashivi199-ui" target="_blank" class="github-btn">
-                <i class="fa-brands fa-github"></i> GitHub
-              </a>
-              <span class="dev-badge"><span class="gold-dot"></span> FEATURED</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- PROJECT 5: SAFEHER - WOMEN SAFETY WEB APP -->
-        <div class="project-card glass-card reveal">
-          <div class="project-preview-header">
-            <span class="project-type-pill">WEB PROJECT</span>
-            <img src="project_safeher_preview.jpg" alt="SafeHer Women Safety Web App Mobile Preview" class="project-preview-img">
-          </div>
-
-          <div class="project-body">
-            <h3 class="project-title">SafeHer — Women Safety Web App</h3>
-            <p class="project-desc">
-              Developed SOS alert system, live location sharing, and nearby help locator for women's safety. Vanilla HTML/CSS/JS frontend with Node.js REST API backend; mobile-responsive design.
-            </p>
-
-            <div class="project-tech">
-              <span>HTML5</span>
-              <span>CSS3</span>
-              <span>JavaScript</span>
-              <span>Node.js</span>
-            </div>
-
-            <div class="project-footer">
-              <a href="https://github.com/mauryashivi199-ui/SafeHer-.git" target="_blank" class="github-btn">
-                <i class="fa-brands fa-github"></i> GitHub
-              </a>
-              <span class="dev-badge"><span class="green-dot"></span> COMPLETED</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- PROJECT 6: INTERACTIVE WEB GAME -->
-        <div class="project-card glass-card reveal">
-          <div class="project-preview-header">
-            <span class="project-type-pill">GAME PROJECT</span>
-            <img src="project_game_preview.jpg" alt="Interactive Web Mini Game UI Preview" class="project-preview-img">
-          </div>
-
-          <div class="project-body">
-            <h3 class="project-title">Interactive Web Game</h3>
-            <p class="project-desc">
-              Engaging browser-based mini-game featuring custom animation loops, user controls, score tracking, responsive UI mechanics, and sound effects designed for high playability.
-            </p>
-
-            <div class="project-tech">
-              <span>JavaScript (ES6+)</span>
-              <span>HTML5 Canvas</span>
-              <span>CSS Animations</span>
-              <span>Audio API</span>
-            </div>
-
-            <div class="project-footer">
-              <a href="https://github.com/mauryashivi199-ui/game.git" target="_blank" class="github-btn">
-                <i class="fa-brands fa-github"></i> GitHub
-              </a>
-              <span class="dev-badge"><span class="gold-dot"></span> COMPLETED</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- EXPERIENCE TIMELINE SECTION -->
-  <section id="experience" class="experience-section">
-    <div class="section-container">
-      <div class="section-header text-center reveal">
-        <span class="sub-heading"><i class="fa-solid fa-briefcase"></i> Work & Journey</span>
-        <h2 class="section-title">My <span class="gradient-text">Journey</span></h2>
-        <div class="heading-line"></div>
-      </div>
-
-      <div class="timeline-wrapper">
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"><i class="fa-solid fa-dharmachakra"></i></div>
-          <div class="timeline-content glass-card">
-            <div class="timeline-header">
+          <!-- Class X -->
+          <article class="glass-card academic-card tilt-card stagger-item">
+            <div class="card-top">
               <div>
-                <h3 class="role-title">DevOps Engineer Intern</h3>
-                <h4 class="company-name"><i class="fa-solid fa-building"></i> mCarbon Tech Innovation Pvt. Ltd.</h4>
+                <h3>Class X (High School)</h3>
+                <span class="project-subtitle">UP Board · 2021</span>
               </div>
-              <div class="timeline-meta">
-                <span class="badge-program">Engineering Department Internship</span>
-                <span class="timeline-date"><i class="fa-regular fa-calendar-days"></i> June 15, 2026 – August 14, 2026</span>
-                <span class="timeline-location"><i class="fa-solid fa-location-dot"></i> Noida, UP</span>
-              </div>
+              <span class="material-symbols-outlined" aria-hidden="true">auto_stories</span>
             </div>
-
-            <ul class="timeline-bullets">
-              <li>
-                <i class="fa-solid fa-circle-check"></i> Built a production-grade multi-user <strong>AI RAG Chat System</strong> from scratch using Python/Flask, ChromaDB, sentence-transformers, and OpenRouter API with multi-user auth, web search, and a ChatGPT-style UI.
-              </li>
-              <li>
-                <i class="fa-solid fa-circle-check"></i> Hardened Kubernetes security on full-stack Employee Management System &mdash; Guaranteed QoS, Pod Security Standards, PodDisruptionBudgets, init/sidecar containers, and lifecycle hooks.
-              </li>
-              <li>
-                <i class="fa-solid fa-circle-check"></i> Set up <strong>GitOps pipeline</strong> (GitHub &rarr; Jenkins &rarr; Harbor &rarr; ArgoCD) with Helm charts managing all Kubernetes resources.
-              </li>
-              <li>
-                <i class="fa-solid fa-circle-check"></i> Built a <strong>Helm chart</strong> covering core workload types (Deployment, StatefulSet, DaemonSet, Job, CronJob) with a full test case document.
-              </li>
-            </ul>
-
-            <div class="timeline-tags">
-              <span>Linux</span>
-              <span>Docker</span>
-              <span>Kubernetes</span>
-              <span>Jenkins</span>
-              <span>GitHub Actions</span>
-              <span>Terraform</span>
-              <span>ArgoCD</span>
-              <span>Helm</span>
-              <span>AWS EC2 / S3</span>
+            <p class="muted-text">
+              M Islamia Girls Inter College, Ayodhya · Strong foundation in Mathematics, Science, and Social Science.
+            </p>
+            <div class="academic-score">
+              <span class="score-value">71.8%</span>
+              <span class="score-detail">431 / 600</span>
             </div>
-          </div>
+            <div class="academic-footer">
+              <button type="button" class="btn btn-secondary btn-sm lock-btn ripple-btn" data-result-id="10th">
+                <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+                Locked Result
+              </button>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- EDUCATION SECTION -->
-  <section id="education" class="education-section">
-    <div class="section-container">
-      <div class="section-header text-center reveal">
-        <span class="sub-heading"><i class="fa-solid fa-graduation-cap"></i> Academic Credentials</span>
-        <h2 class="section-title">Education & <span class="gradient-text">Academic Status</span></h2>
-        <div class="heading-line"></div>
-      </div>
-
-      <div class="education-grid">
-        
-        <!-- B.TECH GRADUATION CARD -->
-        <div class="edu-card glass-card reveal">
-          <div class="edu-header">
-            <div class="edu-badge"><i class="fa-solid fa-user-graduate"></i> B.Tech CSE (Final Year)</div>
-            <span class="edu-year">2023 – 2027</span>
-          </div>
-
-          <h3 class="degree-title">B.Tech — Computer Science & Engineering</h3>
-          <h4 class="college-title"><i class="fa-solid fa-university"></i> MGIMT, Lucknow</h4>
-          <p class="university-name">Affiliated to Dr. A.P.J. Abdul Kalam Technical University (AKTU Lucknow)</p>
-
-          <div class="edu-details">
-            <p><i class="fa-solid fa-circle-check"></i> <strong>Current Status:</strong> Currently in Final Year | Passing Year 2027</p>
-            <p><i class="fa-solid fa-book-open"></i> <strong>Coursework:</strong> Operating Systems, Computer Networks, DBMS, Data Structures, Algorithms</p>
-            
-            <div class="aktu-result-box">
-              <i class="fa-solid fa-clock"></i> <span><strong>Academic Result Status:</strong> Pursuing Final Year (Degree & Result Expected in 2027)</span>
-            </div>
-          </div>
+    <!-- =========================================================
+         6. CERTIFICATES SECTION (Responsive Grid + Lightbox Modal)
+    ========================================================= -->
+    <section id="certificates" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="material-symbols-outlined section-icon" aria-hidden="true">verified</span>
+          <h2 class="section-title">Certificates</h2>
         </div>
 
-        <!-- 12th INTERMEDIATE MARKSHEET CARD -->
-        <div class="edu-card glass-card reveal">
-          <div class="edu-header">
-            <div class="edu-badge badge-12th"><i class="fa-solid fa-certificate"></i> Intermediate (12th)</div>
-            <span class="edu-year">Passed: 2023</span>
-          </div>
-
-          <h3 class="degree-title">UP Board (UPMSP) — 12th Standard</h3>
-          <h4 class="college-title"><i class="fa-solid fa-school"></i> M Islamia Girls Inter College Unchegaon Ayodhya</h4>
-          <p class="university-name">Stream: <strong>B-Science</strong> | Status: <strong>PASSED (1st Division)</strong></p>
-
-          <div class="result-summary">
-            <div class="score-pill">
-              <span class="score-val">UPMSP</span>
-              <span class="score-lbl">Board</span>
+        <div class="certs-grid">
+          <button type="button" class="glass-card cert-card stagger-item" data-cert-src="images/cert_aws_skillnexis.png" data-cert-title="Cloud Computing with AWS (6 Weeks Internship)" data-cert-issuer="Skill Nexis · Sep – Oct 2026">
+            <div class="cert-thumb-wrap">
+              <img src="images/cert_aws_skillnexis.png" alt="Cloud Computing with AWS Certificate by Skill Nexis" class="cert-thumb">
             </div>
-            <div class="score-pill">
-              <span class="score-val">FIRST</span>
-              <span class="score-lbl">Division</span>
+            <div class="cert-meta">
+              <h3>Cloud Computing with AWS</h3>
+              <p>Skill Nexis · Sep – Oct 2026</p>
             </div>
-            <div class="score-pill">
-              <span class="score-val">PASSED</span>
-              <span class="score-lbl">Result</span>
-            </div>
-          </div>
+          </button>
 
-          <button class="btn btn-sm btn-outline btn-block" onclick="toggleResultView('12th')">
-            <i class="fa-solid fa-lock"></i> Academic Record (View Locked / On Request)
+          <button type="button" class="glass-card cert-card stagger-item" data-cert-src="images/cert_mcarbon.png" data-cert-title="DevOps Internship Certificate" data-cert-issuer="mCarbon Tech Innovation Pvt. Ltd. · Jun – Aug 2026">
+            <div class="cert-thumb-wrap">
+              <img src="images/cert_mcarbon.png" alt="DevOps Internship Certificate from mCarbon Tech Innovation Pvt. Ltd." class="cert-thumb">
+            </div>
+            <div class="cert-meta">
+              <h3>DevOps Internship</h3>
+              <p>mCarbon Tech Innovation · Jun – Aug 2026</p>
+            </div>
+          </button>
+
+          <button type="button" class="glass-card cert-card stagger-item" data-cert-src="images/cert_pearlthoughts.png" data-cert-title="Technical Writer Internship Certificate" data-cert-issuer="PearlThoughts · Sep – Oct 2026">
+            <div class="cert-thumb-wrap">
+              <img src="images/cert_pearlthoughts.png" alt="Technical Writer Internship Certificate from PearlThoughts" class="cert-thumb">
+            </div>
+            <div class="cert-meta">
+              <h3>Technical Writer Internship</h3>
+              <p>PearlThoughts · Sep – Oct 2026</p>
+            </div>
+          </button>
+
+          <button type="button" class="glass-card cert-card stagger-item" data-cert-src="images/cert_snowflake.png" data-cert-title="Snowflake World Tour Virtual" data-cert-issuer="Snowflake · Sep – Oct 2026">
+            <div class="cert-thumb-wrap">
+              <img src="images/cert_snowflake.png" alt="Snowflake World Tour Virtual Certificate of Attendance" class="cert-thumb">
+            </div>
+            <div class="cert-meta">
+              <h3>Snowflake World Tour Virtual</h3>
+              <p>Snowflake · Sep – Oct 2026</p>
+            </div>
+          </button>
+
+          <button type="button" class="glass-card cert-card stagger-item" data-cert-src="images/cert_tcs_ion.png" data-cert-title="TCS iON Career Edge — AI Foundation" data-cert-issuer="Tata Consultancy Services · Sep 2026">
+            <div class="cert-thumb-wrap">
+              <img src="images/cert_tcs_ion.png" alt="TCS iON Career Edge AI Foundation Certificate" class="cert-thumb">
+            </div>
+            <div class="cert-meta">
+              <h3>TCS iON Career Edge — AI Foundation</h3>
+              <p>Tata Consultancy Services · Sep 2026</p>
+            </div>
+          </button>
+
+          <button type="button" class="glass-card cert-card stagger-item" data-cert-src="images/cert_sparkofest.png" data-cert-title="Spark-O-Fest 1.0 — Idea 2 Impact" data-cert-issuer="Lucknow Innovation Conclave">
+            <div class="cert-thumb-wrap">
+              <img src="images/cert_sparkofest.png" alt="Spark-O-Fest 1.0 Idea 2 Impact Certificate" class="cert-thumb">
+            </div>
+            <div class="cert-meta">
+              <h3>Spark-O-Fest 1.0 — Idea 2 Impact</h3>
+              <p>Innovation Conclave · Lucknow</p>
+            </div>
+          </button>
+
+          <button type="button" class="glass-card cert-card stagger-item" data-cert-src="images/cert_softpro_workshop.png" data-cert-title="Design to Deploy — A Full Stack Web Journey" data-cert-issuer="Softpro India · AKTU Lucknow · 20 Nov 2025">
+            <div class="cert-thumb-wrap">
+              <img src="images/cert_softpro_workshop.png" alt="Design to Deploy Full Stack Web Journey Workshop Certificate" class="cert-thumb">
+            </div>
+            <div class="cert-meta">
+              <h3>Design to Deploy — Full Stack Web</h3>
+              <p>Softpro India · AKTU · Nov 2025</p>
+            </div>
+          </button>
+
+          <button type="button" class="glass-card cert-card stagger-item" data-cert-src="images/cert_itvedant_powerbi.png" data-cert-title="Power BI &amp; Data Analytics Certification" data-cert-issuer="ITVedant Institute, Lucknow">
+            <div class="cert-thumb-wrap">
+              <img src="images/cert_itvedant_powerbi.png" alt="Power BI and Data Analytics Certification at ITVedant Lucknow" class="cert-thumb">
+            </div>
+            <div class="cert-meta">
+              <h3>Power BI &amp; Data Analytics</h3>
+              <p>ITVedant Institute · Lucknow</p>
+            </div>
           </button>
         </div>
-
-        <!-- 10th HIGH SCHOOL MARKSHEET CARD -->
-        <div class="edu-card glass-card reveal">
-          <div class="edu-header">
-            <div class="edu-badge badge-10th"><i class="fa-solid fa-award"></i> High School (10th)</div>
-            <span class="edu-year">Passed: 2021</span>
-          </div>
-
-          <h3 class="degree-title">UP Board (UPMSP) — 10th Standard</h3>
-          <h4 class="college-title"><i class="fa-solid fa-school"></i> M Islamia Girls Inter College Unchegaon Ayodhya</h4>
-          <p class="university-name">Exam Type: <strong>Regular</strong> | Status: <strong>PASSED</strong></p>
-
-          <div class="result-summary">
-            <div class="score-pill">
-              <span class="score-val">UPMSP</span>
-              <span class="score-lbl">Board</span>
-            </div>
-            <div class="score-pill">
-              <span class="score-val">6 Subjects</span>
-              <span class="score-lbl">Passed</span>
-            </div>
-            <div class="score-pill">
-              <span class="score-val">PASSED</span>
-              <span class="score-lbl">Result</span>
-            </div>
-          </div>
-
-          <button class="btn btn-sm btn-outline btn-block" onclick="toggleResultView('10th')">
-            <i class="fa-solid fa-lock"></i> Academic Record (View Locked / On Request)
-          </button>
-        </div>
-
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CERTIFICATES SHOWCASE SECTION -->
-  <section id="certificates" class="certificates-section">
-    <div class="section-container">
-      <div class="section-header text-center reveal">
-        <span class="sub-heading"><i class="fa-solid fa-ribbon"></i> Achievements & Certifications</span>
-        <h2 class="section-title">Certifications & <span class="gradient-text">Recognitions</span></h2>
-        <div class="heading-line"></div>
+    <!-- =========================================================
+         7. RESUME SECTION
+    ========================================================= -->
+    <section id="resume" class="section reveal">
+      <div class="container">
+        <div class="glass-card resume-banner stagger-item">
+          <div>
+            <h2 class="section-title">Resume</h2>
+            <p class="muted-text">
+              View or download my full resume covering B.Tech CSE (AI) coursework, cloud &amp; DevOps internships, and project architecture.
+            </p>
+          </div>
+          <a href="Shivangi_Maurya_Resume.pdf" download="Shivangi_Maurya_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary ripple-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">description</span>
+            Download Resume
+          </a>
+        </div>
       </div>
+    </section>
 
-      <div class="certificates-grid">
-        
-        <!-- CERTIFICATE 1: MCARBON DEVOPS INTERNSHIP (OFFICIAL CERTIFICATE DOCUMENT UPLOADED) -->
-        <div class="cert-card glass-card cert-featured reveal">
-          <div class="cert-img-header">
-            <img src="mcarbon_internship_cert.jpeg" alt="mCarbon Tech Innovation Internship Certificate Shivangi Maurya" onclick="openCertImageModal('mcarbon_internship_cert.jpeg', 'mCarbon Tech Innovation Internship Certificate')">
-          </div>
-          <div class="cert-body">
-            <span class="cert-issuer"><i class="fa-solid fa-star"></i> mCarbon Tech Innovation &bull; Engineering Dept</span>
-            <h3 class="cert-title">DevOps Engineer Internship Certificate</h3>
-            <p class="cert-desc">
-              Official Internship Certificate awarded to <strong>Ms. Shivangi Maurya</strong> (MGIMT Lucknow, Enrolment No: 2306490100032) for completing her <strong>Engineering Internship</strong> at <strong>mCarbon Tech Innovation Pvt. Ltd.</strong> (15-June-2026 to 14-August-2026).
-            </p>
-            <div class="cert-meta">
-              <span><i class="fa-regular fa-calendar"></i> June 15, 2026 – August 14, 2026 &bull; Noida, UP</span>
-            </div>
-            <button class="btn btn-sm btn-primary btn-block" onclick="openCertImageModal('mcarbon_internship_cert.jpeg', 'mCarbon Tech Innovation Internship Certificate')">
-              <i class="fa-solid fa-expand"></i> View Full HD Certificate
-            </button>
-          </div>
+    <!-- =========================================================
+         8. CONTACT SECTION (Icon Links + Clean Contact Form)
+    ========================================================= -->
+    <section id="contact" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="material-symbols-outlined section-icon" aria-hidden="true">mail</span>
+          <h2 class="section-title">Contact</h2>
         </div>
 
-        <!-- CERTIFICATE 2: SOFTPRO INDIA & AKTU FULL STACK WORKSHOP (UPLOADED PHOTO) -->
-        <div class="cert-card glass-card cert-featured reveal">
-          <div class="cert-img-header">
-            <img src="softpro_aktu_cert.jpeg" alt="Softpro India & AKTU Full Stack Workshop Certificate Shivangi Maurya" onclick="openCertImageModal('softpro_aktu_cert.jpeg', 'Full Stack Web Journey Workshop Certificate')">
-          </div>
-          <div class="cert-body">
-            <span class="cert-issuer"><i class="fa-solid fa-star"></i> Softpro India &bull; AKTU Lucknow</span>
-            <h3 class="cert-title">Design to Deploy – A Full Stack Web Journey</h3>
-            <p class="cert-desc">
-              Workshop Completion Certificate awarded to <strong>Shivangi Maurya</strong> (MGIMT Lucknow) for completing the hands-on <strong>Design to Deploy Full Stack Web Journey</strong> organized by Softpro India in collaboration with <strong>Dr. APJ Abdul Kalam Technical University (AKTU)</strong>.
-            </p>
-            <div class="cert-meta">
-              <span><i class="fa-regular fa-calendar"></i> November 20, 2025 &bull; Lucknow, UP</span>
-            </div>
-            <button class="btn btn-sm btn-primary btn-block" onclick="openCertImageModal('softpro_aktu_cert.jpeg', 'Design to Deploy Full Stack Workshop Certificate')">
-              <i class="fa-solid fa-expand"></i> View Full HD Certificate
-            </button>
-          </div>
-        </div>
-
-        <!-- CERTIFICATE 3: ITVEDANT POWER BI DATA ANALYTICS (UPLOADED PHOTO) -->
-        <div class="cert-card glass-card cert-featured reveal">
-          <div class="cert-img-header">
-            <img src="itvedant_powerbi_cert.jpeg" alt="ITVedant Lucknow Power BI Data Analytics Award Photo Shivangi Maurya" onclick="openCertImageModal('itvedant_powerbi_cert.jpeg', 'ITVedant Lucknow Power BI Certification')">
-          </div>
-          <div class="cert-body">
-            <span class="cert-issuer"><i class="fa-solid fa-chart-pie"></i> ITVedant Lucknow &bull; Data Analytics</span>
-            <h3 class="cert-title">Power BI & Data Analytics Certification</h3>
-            <p class="cert-desc">
-              Certification & Award ceremony photo for successfully completing <strong>Power BI Data Analytics & Visualization Training</strong> at <strong>ITVedant Institute, Lucknow</strong>.
-            </p>
-            <div class="cert-meta">
-              <span><i class="fa-regular fa-calendar"></i> Verified Credential &bull; Lucknow, UP</span>
-            </div>
-            <button class="btn btn-sm btn-primary btn-block" onclick="openCertImageModal('itvedant_powerbi_cert.jpeg', 'ITVedant Power BI Data Analytics Certificate Photo')">
-              <i class="fa-solid fa-expand"></i> View Award Photo
-            </button>
-          </div>
-        </div>
-
-        <!-- CERTIFICATE 4: SPARK-O-FEST 1.0 (UPLOADED PHOTO) -->
-        <div class="cert-card glass-card reveal">
-          <div class="cert-img-header">
-            <img src="spark_fest_cert.jpeg" alt="Spark-O-Fest 1.0 Certificate Shivangi Maurya" onclick="openCertImageModal('spark_fest_cert.jpeg', 'Spark-O-Fest 1.0 Certificate')">
-          </div>
-          <div class="cert-body">
-            <span class="cert-issuer"><i class="fa-solid fa-star"></i> Incubation Cell 'SPARK' &bull; Saraswati Dental College</span>
-            <h3 class="cert-title">Spark-O-Fest 1.0 — Idea 2 Impact Certificate</h3>
-            <p class="cert-desc">
-              Awarded to <strong>Shivangi Maurya</strong> for participating at the <strong>National Conclave on Innovation & Entrepreneurship</strong> (14th - 15th March 2026) organized by SPARK Incubation Cell, Department of Medical Health & Family Welfare UP, & Invest UP.
-            </p>
-            <div class="cert-meta">
-              <span><i class="fa-regular fa-calendar"></i> March 14 - 15, 2026 &bull; Lucknow, UP</span>
-            </div>
-            <button class="btn btn-sm btn-outline btn-block" onclick="openCertImageModal('spark_fest_cert.jpeg', 'Spark-O-Fest 1.0 Certificate of Participation')">
-              <i class="fa-solid fa-expand"></i> View Full HD Certificate
-            </button>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT SECTION -->
-  <section id="contact" class="contact-section">
-    <div class="section-container">
-      <div class="contact-two-column-grid">
-        
-        <!-- LEFT COLUMN: DEVOPS PROFILE CARD -->
-        <div class="contact-profile-card glass-card reveal">
-          <div class="devops-badge-banner">
-            <img src="shivangi_blazer_hd.jpg" alt="Shivangi Maurya Black Blazer Profile Picture" class="contact-profile-img">
-          </div>
-
-          <div class="contact-profile-body">
-            <h3 class="profile-name">Shivangi Maurya</h3>
-            <span class="profile-role-badge">Aspiring DevOps Engineer</span>
-
-            <p class="profile-short-bio">
-              Passionate B.Tech CSE student with hands-on experience in Linux, Docker, AWS EC2, CI/CD pipelines, Python, Java, and full-stack web development.
-            </p>
-
-            <div class="info-link-box">
-              <div class="info-icon"><i class="fa-regular fa-envelope"></i></div>
-              <div class="info-details">
-                <span class="lbl">EMAIL</span>
-                <a href="mailto:mauryashivi199@gmail.com" class="val">mauryashivi199@gmail.com <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        <div class="contact-grid">
+          <div class="contact-links">
+            <a href="mailto:mauryashivi199@gmail.com" class="glass-card contact-link-card stagger-item">
+              <span class="material-symbols-outlined highlight-icon" aria-hidden="true">mail</span>
+              <div>
+                <h3>Email</h3>
+                <p>mauryashivi199@gmail.com</p>
               </div>
-            </div>
+              <span class="material-symbols-outlined arrow-icon" aria-hidden="true">north_east</span>
+            </a>
 
-            <div class="info-link-box">
-              <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
-              <div class="info-details">
-                <span class="lbl">LOCATION</span>
-                <span class="val">Lucknow, India</span>
+            <a href="https://github.com/mauryashivi199-ui" target="_blank" rel="noopener noreferrer" class="glass-card contact-link-card stagger-item">
+              <span class="material-symbols-outlined highlight-icon icon-blue" aria-hidden="true">code</span>
+              <div>
+                <h3>GitHub</h3>
+                <p>github.com/mauryashivi199-ui</p>
               </div>
-            </div>
+              <span class="material-symbols-outlined arrow-icon" aria-hidden="true">north_east</span>
+            </a>
 
-            <div class="contact-social-row">
-              <a href="https://github.com/mauryashivi199-ui" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
-              <a href="https://linkedin.com/in/shivangi-27s" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-              <a href="mailto:mauryashivi199@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
-            </div>
+            <a href="https://www.linkedin.com/in/shivangi-27s" target="_blank" rel="noopener noreferrer" class="glass-card contact-link-card stagger-item">
+              <span class="material-symbols-outlined highlight-icon" aria-hidden="true">person</span>
+              <div>
+                <h3>LinkedIn</h3>
+                <p>linkedin.com/in/shivangi-27s</p>
+              </div>
+              <span class="material-symbols-outlined arrow-icon" aria-hidden="true">north_east</span>
+            </a>
           </div>
-        </div>
 
-        <!-- RIGHT COLUMN: START A CONVERSATION FORM -->
-        <div class="contact-form-card glass-card reveal">
-          <h2 class="form-main-heading">Start a conversation</h2>
-          <p class="form-sub-text">Fill out the form and send me a message directly.</p>
-
-          <form id="contactForm" onsubmit="handleFormSubmit(event)">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="name">YOUR NAME</label>
-                <input type="text" id="name" required placeholder="Enter your name">
-              </div>
-              <div class="form-group">
-                <label for="email">YOUR EMAIL</label>
-                <input type="email" id="email" required placeholder="you@example.com">
-              </div>
+          <form id="contact-form" class="glass-card contact-form stagger-item" novalidate>
+            <div class="form-field">
+              <label for="contact-name">Name</label>
+              <input id="contact-name" name="name" type="text" placeholder="Your name" required>
             </div>
-
-            <div class="form-group">
-              <label for="subject">SUBJECT</label>
-              <input type="text" id="subject" required placeholder="Project / Opportunity / Query">
+            <div class="form-field">
+              <label for="contact-email">Email</label>
+              <input id="contact-email" name="email" type="email" placeholder="you@example.com" required>
             </div>
-
-            <div class="form-group">
-              <label for="message">MESSAGE</label>
-              <textarea id="message" rows="5" required placeholder="Write your message..."></textarea>
+            <div class="form-field">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="4" placeholder="Tell me about a role, project, or collaboration..." required></textarea>
             </div>
-
-            <button type="submit" class="btn btn-primary btn-block send-message-btn">
-              Send Message <i class="fa-solid fa-paper-plane"></i>
+            <button type="submit" class="btn btn-primary ripple-btn">
+              <span class="material-symbols-outlined" aria-hidden="true">send</span>
+              Send Message
             </button>
-            <div id="formFeedback" class="form-feedback"></div>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
-
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-brand">
-        <a href="#hero" class="logo">
-          <span class="logo-icon"><i class="fa-solid fa-code"></i></span>
-          <span class="logo-text">Shivangi <span class="highlight">Maurya</span></span>
-        </a>
-        <p>Final Year B.Tech CSE @ MGIMT Lucknow (AKTU) &bull; Aspiring DevOps Engineer</p>
-      </div>
-
-      <div class="footer-copy">
-        <p>&copy; 2026 Shivangi Maurya. All rights reserved.</p>
-      </div>
-
-      <div class="footer-back-to-top">
-        <a href="#hero" title="Scroll to top"><i class="fa-solid fa-arrow-up"></i></a>
-      </div>
+    <div class="container footer-inner">
+      <p>© 2026 Shivangi Maurya · B.Tech CSE (AI) 2027</p>
+      <a href="#hero" class="footer-top">Back to top</a>
     </div>
   </footer>
 
-  <!-- MODALS -->
-
-  <!-- RESUME MODAL -->
-  <div class="modal-overlay" id="resumeModal">
-    <div class="modal-card modal-lg">
-      <div class="modal-header">
-        <h3><i class="fa-solid fa-file-pdf"></i> Resume Preview — Shivangi Maurya</h3>
-        <button class="modal-close" onclick="closeModal('resumeModal')">&times;</button>
+  <!-- Certificate Lightbox Modal -->
+  <div id="cert-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-content glass-card">
+      <button id="modal-close" type="button" class="modal-close" aria-label="Close certificate preview">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+      <img id="modal-img" src alt class="modal-img">
+      <div class="modal-caption">
+        <h3 id="modal-title"></h3>
+        <p id="modal-issuer"></p>
       </div>
-      <div class="modal-body">
-        <div class="modal-actions-bar">
-          <a href="Shivangi_Maurya_Resume.pdf" download="Shivangi_Maurya_Resume.pdf" class="btn btn-sm btn-primary">
-            <i class="fa-solid fa-download"></i> Download Resume PDF
-          </a>
-          <span class="text-muted">Aspiring DevOps Engineer | DevOps Program Trainee</span>
+    </div>
+  </div>
+
+  <!-- Locked Academic Result Modal -->
+  <div id="result-lock-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="lock-modal-title" hidden>
+    <div class="modal-content glass-card lock-modal-box">
+      <button id="lock-modal-close" type="button" class="modal-close" aria-label="Close result lock dialog">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+
+      <div id="lock-gate" class="lock-gate">
+        <div class="lock-badge">
+          <span class="material-symbols-outlined" aria-hidden="true">lock</span>
         </div>
+        <h3 id="lock-modal-title">Protected Academic Result</h3>
+        <p id="lock-modal-subtitle" class="muted-text">
+          Enter the access PIN to unlock detailed subject-wise marks.
+        </p>
+        <form id="lock-form" class="lock-form" novalidate>
+          <input id="lock-pin-input" type="password" inputmode="numeric" maxlength="12" placeholder="Enter PIN" autocomplete="off" required>
+          <button type="submit" class="btn btn-primary btn-sm ripple-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">lock_open</span>
+            Unlock
+          </button>
+        </form>
+        <p id="lock-error" class="lock-error" role="status" aria-live="polite"></p>
+      </div>
 
-        <div class="resume-formatted-box">
-          <div class="resume-header text-center">
-            <h2>SHIVANGI MAURYA</h2>
-            <p class="gradient-text"><strong>Aspiring DevOps Engineer | DevOps Program Trainee</strong></p>
-            <p><i class="fa-solid fa-envelope"></i> mauryashivi199@gmail.com | <i class="fa-brands fa-github"></i> github.com/mauryashivi199-ui | <i class="fa-brands fa-linkedin"></i> linkedin.com/in/shivangi-27s | Lucknow</p>
+      <div id="lock-unlocked-view" class="lock-unlocked-view" hidden>
+        <div class="unlocked-header">
+          <span class="material-symbols-outlined icon-blue" aria-hidden="true">verified</span>
+          <div>
+            <h3 id="unlocked-title"></h3>
+            <p id="unlocked-meta" class="muted-text"></p>
           </div>
-
-          <div class="resume-section">
-            <h4>CAREER OBJECTIVE</h4>
-            <p>Passionate B.Tech CSE student with hands-on experience in Linux, Docker, AWS EC2, CI/CD pipelines, and full-stack development. Seeking a DevOps internship or junior role to build and automate scalable infrastructure while contributing real-world engineering impact.</p>
-          </div>
-
-          <div class="resume-section">
-            <h4>INTERNSHIP EXPERIENCE</h4>
-            <p><strong>DevOps Engineer Intern — mCarbon Tech Innovation Pvt. Ltd.</strong> (Engineering Department | Noida | June 15, 2026 – August 14, 2026)</p>
-            <ul>
-              <li>Built a production-grade AI RAG chat system from scratch using Python/Flask, ChromaDB, sentence-transformers, and OpenRouter API, with multi-user auth, web search, and a ChatGPT-style UI.</li>
-              <li>Hardened Kubernetes security on a full-stack Employee Management System — Guaranteed QoS, Pod Security Standards, PodDisruptionBudgets, init/sidecar containers, and lifecycle hooks.</li>
-              <li>Set up GitOps pipeline (GitHub to Jenkins to Harbor to ArgoCD) with Helm charts managing all Kubernetes resources.</li>
-              <li>Built a Helm chart covering core workload types (Deployment, StatefulSet, DaemonSet, Job, CronJob) with a full test case document.</li>
-            </ul>
-          </div>
-
-          <div class="resume-section">
-            <h4>TECHNICAL SKILLS</h4>
-            <p><strong>DevOps:</strong> Linux, Docker, Kubernetes, Jenkins, GitHub Actions, Terraform, ArgoCD, Helm, AWS (EC2, S3)</p>
-            <p><strong>Cloud:</strong> AWS EC2 (Instance Launch, SSH, Linux), AWS S3, IAM Basics</p>
-            <p><strong>Languages:</strong> Python, Bash, JavaScript, C++, HTML/CSS</p>
-            <p><strong>Backend:</strong> Flask, Node.js, Django, REST APIs, MySQL, MongoDB, ChromaDB</p>
-            <p><strong>Frontend:</strong> React.js, HTML5, CSS3, JavaScript (ES6+)</p>
-            <p><strong>Tools:</strong> Git, GitHub, VS Code, Postman, npm</p>
-          </div>
-
-          <div class="resume-section">
-            <h4>PROJECTS</h4>
-            <p><strong>1. AI RAG Chat System:</strong> Python, Flask, ChromaDB, Sentence-Transformers, OpenRouter API</p>
-            <p><strong>2. Auto Log Archiver & Alerting System:</strong> Python, Docker, AWS S3, EC2, GitHub Actions</p>
-            <p><strong>3. Employee Management System (EMS):</strong> Flask, MySQL, Kubernetes, Docker, Helm, Jenkins, ArgoCD, Harbor</p>
-            <p><strong>4. Emotion-Based Music Recommendation System:</strong> Python, OpenCV, Machine Learning, Flask, Spotify API</p>
-            <p><strong>5. SafeHer — Women Safety Web App:</strong> HTML, CSS, JavaScript, Node.js</p>
-            <p><strong>6. Interactive Web Game:</strong> JavaScript (ES6+), HTML5 Canvas, Audio API</p>
-          </div>
-
-          <div class="resume-section">
-            <h4>EDUCATION</h4>
-            <p><strong>B.Tech — Computer Science & Engineering | MGIMT, Lucknow</strong></p>
-            <p>Currently in Final Year | Passing Year 2027 | Coursework: Operating Systems, Networks, DBMS, Data Structures, Algorithms</p>
-          </div>
-
-          <div class="resume-section">
-            <h4>ACHIEVEMENTS & ACTIVITIES</h4>
-            <ul>
-              <li>Animated GitHub profile README with CI/CD badges, DevOps skills, and live stats widgets.</li>
-              <li>Python Learning Repository — structured README with documented practice problems and scripts.</li>
-              <li>Developed full DevOps learning roadmap (dark-themed PNG flowchart) for DevOps program; Internshala Student Partner for campus tech outreach.</li>
-            </ul>
-          </div>
+        </div>
+        <div class="marks-table-wrap">
+          <table class="marks-table">
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Marks</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="unlocked-rows"></tbody>
+          </table>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- CERTIFICATE IMAGE ENLARGE MODAL -->
-  <div class="modal-overlay" id="certImageModal">
-    <div class="modal-card modal-lg">
-      <div class="modal-header">
-        <h3 id="certImageModalTitle"><i class="fa-solid fa-certificate"></i> Certificate Image View</h3>
-        <button class="modal-close" onclick="closeModal('certImageModal')">&times;</button>
-      </div>
-      <div class="modal-body text-center">
-        <img src="" id="enlargedCertImage" alt="Certificate Image" style="max-width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.8);">
-      </div>
-    </div>
-  </div>
+  <!-- Portfolio Script -->
+  <script>/* ==========================================================================
+   Shivangi Maurya — Portfolio Interactivity & Smooth 60fps Animations
+   Vanilla JS only, zero external dependencies, respects prefers-reduced-motion
+   ========================================================================== */
 
-  <!-- CERTIFICATE FILE UPLOAD MODAL -->
-  <div class="modal-overlay" id="certificateModal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="certModalTitle"><i class="fa-solid fa-certificate"></i> Certificate Showcase</h3>
-        <button class="modal-close" onclick="closeModal('certificateModal')">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="cert-preview-box text-center">
-          <div id="certImageContainer" class="cert-img-holder">
-            <div class="cert-placeholder">
-              <i class="fa-solid fa-award cert-big-icon"></i>
-              <h4 id="certModalName">DevOps Certificate</h4>
-              <p id="certModalIssuer">mCarbon Tech Innovation</p>
-              <span class="badge-status">Verified Certificate Badge</span>
-            </div>
-          </div>
+(function () {
+  'use strict';
 
-          <div class="cert-upload-area">
-            <p><i class="fa-solid fa-cloud-arrow-up"></i> Upload / Change Certificate Photo (Local Preview)</p>
-            <input type="file" id="certFileInput" accept="image/*" onchange="handleCertUpload(event)">
-            <label for="certFileInput" class="btn btn-sm btn-secondary">
-              <i class="fa-solid fa-upload"></i> Select Image File
-            </label>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  <!-- PROJECT MODAL -->
-  <div class="modal-overlay" id="projectModal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3><i class="fa-solid fa-rocket"></i> Live AI RAG Chat System</h3>
-        <button class="modal-close" onclick="closeModal('projectModal')">&times;</button>
-      </div>
-      <div class="modal-body">
-        <p><strong>System Highlights:</strong></p>
-        <ul>
-          <li>Production-grade multi-user AI RAG chatbot architecture.</li>
-          <li>Flask web backend with ChromaDB vector store and sentence-transformer embeddings.</li>
-          <li>Live Web Search capability integrated via OpenRouter API.</li>
-          <li>ChatGPT-style dark glass UI with chat history, session state, and secure login.</li>
-        </ul>
-        <div class="modal-actions mt-3">
-          <a href="https://github.com/mauryashivi199-ui" target="_blank" class="btn btn-primary btn-block">
-            <i class="fa-brands fa-github"></i> Visit GitHub Profile for Repos
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
+  /* ------------------------------------------------------------------------
+     1. Scroll Progress Bar & Active Navigation Highlight
+     ------------------------------------------------------------------------ */
+  const progressBar = document.getElementById('scroll-progress');
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  const sections = Array.from(document.querySelectorAll('main section[id]'));
 
-  <script src="script.js"></script>
-</body>
-</html>
+  function updateScrollUI() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar && docHeight > 0) {
+      progressBar.style.width = Math.min(100, (scrollTop / docHeight) * 100) + '%';
+    }
+
+    let currentId = '';
+    sections.forEach(function (sec) {
+      if (scrollTop >= sec.offsetTop - 140) {
+        currentId = sec.id;
+      }
+    });
+
+    navLinks.forEach(function (link) {
+      const href = link.getAttribute('href');
+      link.classList.toggle('active', href === '#' + currentId);
+    });
+  }
+
+  window.addEventListener('scroll', updateScrollUI, { passive: true });
+  updateScrollUI();
+
+  /* ------------------------------------------------------------------------
+     2. Mobile Navigation Toggle
+     ------------------------------------------------------------------------ */
+  const navToggle = document.getElementById('nav-toggle');
+  const navMenu = document.getElementById('nav-links');
+
+  if (navToggle && navMenu) {
+    navToggle.addEventListener('click', function () {
+      const isOpen = navMenu.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        navMenu.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Typing Animation for Hero Tagline
+     ------------------------------------------------------------------------ */
+  const typingEl = document.getElementById('typing-text');
+  if (typingEl && !prefersReducedMotion) {
+    const fullText = typingEl.getAttribute('data-text') || typingEl.textContent.trim();
+    let index = 0;
+    typingEl.textContent = '';
+
+    function typeNext() {
+      if (index <= fullText.length) {
+        typingEl.textContent = fullText.slice(0, index);
+        index += 1;
+        window.setTimeout(typeNext, 32);
+      }
+    }
+    typeNext();
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Scroll Reveal & Skill Progress Bar Animation (IntersectionObserver)
+     ------------------------------------------------------------------------ */
+  const revealSections = document.querySelectorAll('.reveal');
+  const meterFills = document.querySelectorAll('.meter-fill');
+
+  revealSections.forEach(function (sec) {
+    sec.querySelectorAll('.stagger-item').forEach(function (item, idx) {
+      item.style.setProperty('--stagger', String(idx));
+    });
+  });
+
+  function animateMetersIn(container) {
+    container.querySelectorAll('.meter-fill').forEach(function (bar) {
+      const target = bar.getAttribute('data-width');
+      if (target) bar.style.width = target;
+    });
+  }
+
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealSections.forEach(function (sec) { sec.classList.add('is-visible'); });
+    meterFills.forEach(function (bar) {
+      bar.style.width = bar.getAttribute('data-width') || '85%';
+    });
+  } else {
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            animateMetersIn(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealSections.forEach(function (sec) { observer.observe(sec); });
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Subtle 3D Card Tilt on Hover
+     ------------------------------------------------------------------------ */
+  if (!prefersReducedMotion) {
+    document.querySelectorAll('.tilt-card').forEach(function (card) {
+      card.addEventListener('mousemove', function (e) {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform =
+          'perspective(800px) rotateX(' + (-y * 4).toFixed(2) + 'deg) rotateY(' + (x * 4).toFixed(2) + 'deg) translateY(-4px)';
+      });
+
+      card.addEventListener('mouseleave', function () {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Floating Particles in Hero Background
+     ------------------------------------------------------------------------ */
+  const canvas = document.getElementById('hero-particles');
+  if (canvas && !prefersReducedMotion) {
+    const ctx = canvas.getContext('2d');
+    const particles = [];
+    const count = 28;
+
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.8,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        color: i % 2 === 0 ? 'rgba(192, 132, 252, 0.45)' : 'rgba(56, 189, 248, 0.4)'
+      });
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(function (p) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      });
+      window.requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Certificate Lightbox Modal (Click + Esc + Backdrop Close)
+     ------------------------------------------------------------------------ */
+  const modal = document.getElementById('cert-modal');
+  const modalImg = document.getElementById('modal-img');
+  const modalTitle = document.getElementById('modal-title');
+  const modalIssuer = document.getElementById('modal-issuer');
+  const modalClose = document.getElementById('modal-close');
+
+  function openModal(src, title, issuer) {
+    if (!modal) return;
+    modalImg.src = src;
+    modalImg.alt = title;
+    modalTitle.textContent = title;
+    modalIssuer.textContent = issuer;
+    modal.hidden = false;
+    if (modalClose) modalClose.focus();
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.hidden = true;
+    modalImg.src = '';
+  }
+
+  document.querySelectorAll('.cert-card').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openModal(
+        btn.getAttribute('data-cert-src'),
+        btn.getAttribute('data-cert-title'),
+        btn.getAttribute('data-cert-issuer')
+      );
+    });
+  });
+
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal && !modal.hidden) {
+      closeModal();
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     8. Real Contact Form Email Delivery (FormSubmit AJAX -> Gmail)
+     ------------------------------------------------------------------------ */
+  const contactForm = document.getElementById('contact-form');
+  const formStatus = document.getElementById('form-status');
+
+  if (contactForm && formStatus) {
+    contactForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (!contactForm.checkValidity()) {
+        formStatus.textContent = 'Please fill in your name, valid email, and message.';
+        return;
+      }
+
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const originalHtml = submitBtn ? submitBtn.innerHTML : '';
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">hourglass_top</span> Sending...';
+      }
+      formStatus.textContent = 'Delivering your message to mauryashivi199@gmail.com...';
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/mauryashivi199@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            message: message,
+            _subject: 'Portfolio Inquiry from ' + name,
+            _template: 'table',
+            _captcha: 'false'
+          })
+        });
+        const data = await res.json();
+        if (res.ok || data.success === 'true' || data.success === true) {
+          formStatus.textContent = 'Thank you, ' + name + '! Your message was sent directly to mauryashivi199@gmail.com.';
+          contactForm.reset();
+        } else {
+          throw new Error(data.message || 'Unable to send');
+        }
+      } catch (err) {
+        const mailto = 'mailto:mauryashivi199@gmail.com?subject=' +
+          encodeURIComponent('Portfolio Inquiry from ' + name) +
+          '&body=' + encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+        formStatus.innerHTML = '<a href="' + mailto + '" style="color: var(--secondary); text-decoration: underline;">Click here to send directly via your email app</a>.';
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalHtml;
+        }
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     9. Locked Academic Result Modal (PIN Protected)
+     ------------------------------------------------------------------------ */
+  const RESULT_PIN = '2027';
+  const ACADEMIC_RESULTS = {
+    '12th': {
+      title: 'Class XII — Intermediate (2023)',
+      meta: 'UP Board · M Islamia Girls Inter College, Ayodhya · 320 / 500 (First Division)',
+      rows: [
+        ['General Hindi', '83 / 100', 'Distinction'],
+        ['English', '80 / 100', 'Distinction'],
+        ['Mathematics', '33 / 100', 'Passed'],
+        ['Physics', '53 / 100', 'Passed'],
+        ['Chemistry', '71 / 100', 'Passed'],
+        ['Moral, Yoga, Sports & P.Ed.', '95 / 100', 'Grade A']
+      ]
+    },
+    '10th': {
+      title: 'Class X — High School (2021)',
+      meta: 'UP Board · M Islamia Girls Inter College, Ayodhya · 431 / 600 (71.8%)',
+      rows: [
+        ['Hindi', '66 / 100', 'B2'],
+        ['English', '64 / 100', 'B2'],
+        ['Mathematics', '66 / 100', 'B2'],
+        ['Science', '63 / 100', 'B2'],
+        ['Social Science', '78 / 100', 'B1'],
+        ['Drawing', '94 / 100', 'A1']
+      ]
+    }
+  };
+
+  const lockModal = document.getElementById('result-lock-modal');
+  const lockClose = document.getElementById('lock-modal-close');
+  const lockGate = document.getElementById('lock-gate');
+  const lockForm = document.getElementById('lock-form');
+  const lockPinInput = document.getElementById('lock-pin-input');
+  const lockError = document.getElementById('lock-error');
+  const lockUnlockedView = document.getElementById('lock-unlocked-view');
+  const unlockedTitle = document.getElementById('unlocked-title');
+  const unlockedMeta = document.getElementById('unlocked-meta');
+  const unlockedRows = document.getElementById('unlocked-rows');
+  let activeResultId = null;
+
+  function openLockModal(resultId) {
+    if (!lockModal || !ACADEMIC_RESULTS[resultId]) return;
+    activeResultId = resultId;
+    lockGate.hidden = false;
+    lockUnlockedView.hidden = true;
+    lockError.textContent = '';
+    lockPinInput.value = '';
+    lockModal.hidden = false;
+    lockPinInput.focus();
+  }
+
+  function closeLockModal() {
+    if (!lockModal) return;
+    lockModal.hidden = true;
+    lockPinInput.value = '';
+    lockError.textContent = '';
+    activeResultId = null;
+  }
+
+  document.querySelectorAll('.lock-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openLockModal(btn.getAttribute('data-result-id'));
+    });
+  });
+
+  if (lockForm) {
+    lockForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const entered = lockPinInput.value.trim();
+      if (entered !== RESULT_PIN) {
+        lockError.textContent = 'Incorrect PIN. Please try again.';
+        lockPinInput.focus();
+        return;
+      }
+      const data = ACADEMIC_RESULTS[activeResultId];
+      if (!data) return;
+      unlockedTitle.textContent = data.title;
+      unlockedMeta.textContent = data.meta;
+      unlockedRows.innerHTML = '';
+      data.rows.forEach(function (row) {
+        const tr = document.createElement('tr');
+        row.forEach(function (cell) {
+          const td = document.createElement('td');
+          td.textContent = cell;
+          tr.appendChild(td);
+        });
+        unlockedRows.appendChild(tr);
+      });
+      lockGate.hidden = true;
+      lockUnlockedView.hidden = false;
+    });
+  }
+
+  if (lockClose) lockClose.addEventListener('click', closeLockModal);
+  if (lockModal) {
+    lockModal.addEventListener('click', function (e) {
+      if (e.target === lockModal) closeLockModal();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lockModal && !lockModal.hidden) {
+      closeLockModal();
+    }
+  });
+})();
+</script>
+
+
+</body></html>
